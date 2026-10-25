@@ -1,4 +1,4 @@
-<!-- DASHBOARD_BUILD: 13 -->
+<!-- DASHBOARD_BUILD: 14 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -214,7 +214,7 @@ button:hover{opacity:0.9;}
           <circle cx="97" cy="47" r="3" fill="var(--surface)"/>
         </svg>
         <h1>لوحة تشغيل رحلات الخيول</h1>
-        <span id="versionBadge" style="background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;font-family:'IBM Plex Mono',monospace;">v13</span>
+        <span id="versionBadge" style="background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;font-family:'IBM Plex Mono',monospace;">v14</span>
       </div>
       <p>حجوزات الحصان بالصحراء والسباحة مع الخيل في البحر الأحمر</p>
     </div>
@@ -3511,6 +3511,7 @@ function parseFullBookingEmail(text){
   // وسطور تانية زي "1 x DJI ACTION CAMERA 5" أو "2 x Safaga Transfer (Per Person)" - دي مش أفراد
   // هيركبوا خيل، دي إضافات العميل دفع فيها لازم تتحفظ في addOns عشان تتحسب صح (تكلفة الكاميرا، تنبيه الترانسفير).
   let participants = null;
+  let adults = null, children = 0, infants = 0;
   let addOnsParsed = '';
   const paxBlockMatch = text.match(/Number of participants\s+([\s\S]*?)(?=\s*(?:Main customer|Tour language|Pickup|Reference number)\b|$)/i);
   if(paxBlockMatch){
@@ -3519,7 +3520,12 @@ function parseFullBookingEmail(text){
     rawLines.forEach(line=>{
       const m = line.match(/^(\d+)\s*x\s*(adults?|child(?:ren)?|infants?)\b/i);
       if(m){
-        participants = (participants||0) + parseInt(m[1],10);
+        const n = parseInt(m[1],10);
+        participants = (participants||0) + n;
+        const cat = m[2].toLowerCase();
+        if(/^adult/.test(cat)){ adults = (adults||0) + n; }
+        else if(/^child/.test(cat)){ children += n; }
+        else if(/^infant/.test(cat)){ infants += n; }
       } else {
         addOnLines.push(line);
       }
@@ -3531,6 +3537,9 @@ function parseFullBookingEmail(text){
     const paxMatch = text.match(/Number of participants\s+(\d+)/i);
     participants = paxMatch ? parseInt(paxMatch[1],10) : null;
   }
+  // لو لقينا تفصيل بالغين لكن من غير سطر "Adults" صريح (نادر)، أو مفيش تفصيل خالص، اعتبري كل المشاركين بالغين
+  // زي القاعدة في رفع شيت إكسيل بالظبط - عشان المشاركين متضيعش حتى لو العرض مش مفصّل.
+  if(adults===null) adults = participants;
 
   // اسم العميل - بيوقف عند "Phone:" أو أول سطر جديد، أيهما أقرب. وقبل ما نشيل أي إيميل من جنب الاسم،
   // بنحفظه في customerEmail - ده إيميل تواصل حقيقي (زي customer-xxxx@reply.getyourguide.com) بيوصل
@@ -3568,7 +3577,7 @@ function parseFullBookingEmail(text){
     currency = priceMatch[1]==='€' ? 'EUR' : priceMatch[1]==='$' ? 'USD' : priceMatch[1]==='£' ? 'GBP' : 'EUR';
   }
 
-  return {reference, product, option, date: isoDate, time: timeStr, participants, customerName, phone, email: customerEmail, hotel: hotel||null, priceGross, currency, addOns: addOnsParsed};
+  return {reference, product, option, date: isoDate, time: timeStr, participants, adults, children, infants, customerName, phone, email: customerEmail, hotel: hotel||null, priceGross, currency, addOns: addOnsParsed};
 }
 
 // بارسر خاص بصفحات حجز فياتور (Viator) - شكلها مختلف تمامًا عن إيميلات GetYourGuide (مفيهاش "Reference number"
@@ -3670,6 +3679,7 @@ function applyBookingEmailText(text){
     if(parsed.email && !existing.email){ existing.email = parsed.email; updated.push('الإيميل'); }
     if(parsed.customerName && !existing.customerName){ existing.customerName = parsed.customerName; updated.push('اسم العميل'); }
     if(parsed.addOns && !existing.addOns){ existing.addOns = parsed.addOns; updated.push('الإضافات (كاميرا/ترانسفير)'); }
+    if(parsed.adults!=null && existing.adults===undefined){ existing.adults = parsed.adults; existing.children = parsed.children||0; existing.infants = parsed.infants||0; updated.push('تفصيل بالغين/أطفال'); }
     const message = (updated.length
       ? `✅ الحجز ${parsed.reference} موجود بالفعل عندك، وكمّلنا فيه: ${updated.join('، ')}.`
       : `ℹ️ الحجز ${parsed.reference} موجود عندك بالفعل ومفيش حاجة ناقصة نضيفها منه.`) + dateChangeNote;
@@ -3690,6 +3700,9 @@ function applyBookingEmailText(text){
     date: parsed.date,
     time: parsed.time || '',
     participants: parsed.participants || 1,
+    adults: parsed.adults!=null ? parsed.adults : (parsed.participants || 1),
+    children: parsed.children || 0,
+    infants: parsed.infants || 0,
     reference: parsed.reference,
     priceGross: parsed.priceGross,
     priceNet: parsed.priceGross!=null ? (parsed.isNetAmount ? parsed.priceGross : Math.round(parsed.priceGross*0.7*100)/100) : null,
