@@ -216,6 +216,7 @@ button:hover{opacity:0.9;}
 .account-card.transfer{border-right:4px solid var(--navy);}
 .account-card.horse{border-right:4px solid var(--clay);}
 .account-card.camel{border-right:4px solid var(--camel);}
+.account-card.photo{border-right:4px solid var(--success);}
 .account-card.shared{border-right:4px solid var(--teal);}
 .acc-note{font-size:11.5px;color:var(--ink-soft);margin:8px 0 0;line-height:1.7;}
 .ledger-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px;}
@@ -239,6 +240,207 @@ button:hover{opacity:0.9;}
 #v17Toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:600;z-index:10000;box-shadow:0 4px 18px rgba(0,0,0,.28);max-width:90vw;text-align:center;}
 #versionBadge{background:var(--clay-100)!important;color:var(--clay)!important;border-color:var(--clay)!important;}
 
+/* v17: أزرار اتشالت من الشاشة لأن الإضافة السريعة / لصق الإيميلات بتعمل نفس الشغل */
+#addExpenseBtn,#addCollectionBtn,#addDeductionBtn,#pasteEmailBtn{display:none!important;}
+
+
+/* ===================== v18 theme: نفس لغة التيكيت (هيدر غامق + كروت ورقية + أرقام واضحة) ===================== */
+:root{
+  --bg:#F4F1EA; --surface:#FFFFFF; --surface-2:#FBF9F3;
+  --ink:#1B262B; --ink-soft:#5E7076; --line:#E5DFD2;
+  --navy:#0F3D44; --navy-2:#0B2F35; --teal:#126F65; --teal-soft:#CFE5E0; --teal-wash:#F3F8F7;
+  --sand:#D4B483; --clay:#C1693F; --camel:#96693A; --success:#2F8F6A; --danger:#C1543A;
+}
+body{background:var(--bg);font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
+.wrap{max-width:1000px}
+/* الهيدر: باند غامق زي ترويسة التيكيت */
+.header{background:var(--navy);color:#fff;border-radius:0 0 18px 18px;padding:16px 20px;margin:-28px -20px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:none}
+.v18-brand{display:flex;align-items:center;gap:12px}
+.v18-mark{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.8px;font-family:'IBM Plex Mono',monospace}
+.v18-word{font-family:'Cairo',sans-serif;font-size:16px;font-weight:800;letter-spacing:.6px}
+.v18-sub{font-size:11.5px;color:#A9C6CB;margin-top:3px}
+.v18-head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v18-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:11.5px;color:#E7F1F2;white-space:nowrap}
+.v18-chip b{color:#fff}
+.header .capacity-box{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px 10px}
+.header .capacity-box label{color:#A9C6CB;font-size:10.5px}
+.header .capacity-box input{width:56px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:7px;padding:4px 6px;text-align:center}
+.header .secondary{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff}
+#versionBadge{background:rgba(255,255,255,.14)!important;color:#EAF3F4!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+/* التابات: بيلز */
+.view-switch{background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;display:flex;gap:4px;box-shadow:0 1px 2px rgba(16,26,31,.04)}
+.view-btn{border-radius:10px;padding:9px 14px;font-size:12.5px;font-weight:700;color:var(--ink-soft);border:none;background:transparent}
+.view-btn.active{background:var(--navy);color:#fff}
+/* الهيرو */
+.v18-hero{background:linear-gradient(160deg,#12454E 0%,var(--navy) 55%,var(--navy-2) 100%);border-radius:20px;padding:20px 22px 18px;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
+.v18-hero:after{content:"";position:absolute;inset-inline-start:-60px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:rgba(18,165,148,.16)}
+.v18-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.v18-kpi .n{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;font-family:'IBM Plex Mono',monospace}
+.v18-kpi .l{font-size:11px;color:#A9C6CB;margin-top:6px;letter-spacing:.2px}
+.v18-kpi.accent .n{color:#5FE0CB}
+.v18-chartband{border-top:1px solid rgba(255,255,255,.14);margin-top:16px;padding-top:14px}
+.v18-chart{display:flex;align-items:flex-end;gap:4px;height:64px}
+.v18-chart i{flex:1;border-radius:3px 3px 1px 1px;background:rgba(255,255,255,.22);min-height:4px}
+.v18-chart i.on{background:#5FE0CB}
+.v18-chartlbl{font-size:11px;color:#9FBEC3;margin-top:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.v18-warn{background:rgba(193,84,58,.18);border:1px solid rgba(193,84,58,.4);color:#FFD9CC;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700}
+/* كروت الأرقام القديمة اتشالت من صفحة الحجوزات (بقى فيها الهيرو) */
+#statsRow,#statsRowMoney{display:none!important}
+/* كروت ورقية زي التيكيت */
+.stat-card,.account-card,.day-group{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,26,31,.04)}
+.stat-card{padding:14px}
+.stat-card .lbl{font-size:11px;color:var(--ink-soft);line-height:1.6}
+.stat-card .num{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;font-family:'IBM Plex Mono',monospace}
+.account-card{border-radius:14px}
+.account-card h4{font-size:13.5px;color:var(--ink-soft);font-weight:700;letter-spacing:.2px}
+.account-card .acc-net{font-size:23px;color:var(--navy)}
+.account-card .acc-line{font-size:11.5px}
+/* شريط الأدوات والأزرار */
+.toolbar{background:transparent;padding:0;margin:10px 0}
+.toolbar button,.secondary{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--ink);box-shadow:0 1px 2px rgba(16,26,31,.04)}
+.toolbar button:hover,.secondary:hover{border-color:var(--teal)}
+button{font-family:inherit}
+#bulkPickupBtn,#gmailSyncBtn,#batchPasteBtn{border-color:var(--teal-soft);background:var(--teal-wash);color:#0E5E52}
+#uploadBtn,#exportExcelBtn{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* يوم الحجوزات + التايم لاين */
+.day-group{padding:14px 16px 6px;margin-bottom:14px}
+.day-head{background:transparent!important;color:var(--ink)!important;border-bottom:1px dashed var(--line)!important;padding:0 0 10px!important;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:0}
+.day-head .date{color:var(--navy)!important}
+.day-head .rev{color:var(--ink-soft)!important;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.day-head .date{font-family:'Cairo',sans-serif;font-size:14px}
+.day-head .rev{font-size:11.5px;color:var(--ink-soft)}
+.day-head .cap{font-size:11px;background:var(--teal-wash);border:1px solid var(--teal-soft);color:#0E5E52;border-radius:999px;padding:3px 9px}
+.day-head .cap-warning{background:#F7E7DE;border-color:#E9C3B2;color:#A94B2C}
+.booking-list{position:relative;padding-inline-start:16px}
+.booking-list:before{content:"";position:absolute;inset-inline-start:4px;top:4px;bottom:10px;width:2px;background:var(--line)}
+.ticket-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:none}
+.ticket-card:before{content:"";position:absolute;inset-inline-start:-16px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px #E7F1EF}
+.ticket-header .title{font-size:13.5px;font-weight:800;color:var(--navy)}
+.ticket-subtitle{font-size:11.5px;color:var(--ink-soft)}
+.t-label{font-size:9.5px;letter-spacing:.9px;color:var(--ink-soft);text-transform:uppercase}
+.ticket-body{grid-template-columns:repeat(4,auto)!important;justify-content:space-between;column-gap:18px;row-gap:10px;align-items:baseline;padding:12px 16px!important}
+.ticket-body .t-value{text-align:start}
+.t-value{font-size:12px}
+.ticket-footer{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.ticket-footer .ghost{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:700;color:var(--ink)}
+.ticket-footer .ghost:hover{border-color:var(--teal);color:#0E5E52}
+/* الجداول */
+.exp-table{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.exp-table th{background:var(--surface-2);font-size:11px;letter-spacing:.4px;color:var(--ink-soft);border-bottom:1px solid var(--line)}
+.exp-table td{border-bottom:1px solid #F1ECE0;font-size:12px}
+.ledger-table{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ledger-table th{background:var(--surface-2);font-size:11px}
+.ledger-tabs .lt{border-radius:999px;font-size:11.5px}
+.ledger-tabs .lt.active{background:var(--navy);border-color:var(--navy)}
+.section-title{font-family:'Cairo',sans-serif;font-size:13px;color:var(--ink-soft);letter-spacing:.2px;margin:20px 0 8px}
+.notice{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;font-size:11.5px;color:var(--ink-soft)}
+input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family:inherit}
+.tab{border-radius:999px;font-size:11.5px}
+.tab.active{background:var(--navy);color:#fff}
+.qa-row{border-radius:14px;border:1px solid var(--line);background:#fff}
+@media (max-width:820px){
+  .v18-kpis{grid-template-columns:repeat(2,1fr);gap:12px}
+  .v18-kpi .n{font-size:22px}
+  .header{margin:-20px -14px 14px;padding:14px}
+  .v18-chart{height:48px}
+}
+@media (max-width:640px){
+  .header{margin:-20px -14px 12px;padding:12px 14px;gap:10px}
+  .v18-head-right{gap:6px;width:100%;justify-content:space-between}
+  .header .capacity-box label{display:none}
+  .header .capacity-box{padding:4px 8px}
+  .header .capacity-box input{width:46px;padding:3px 4px}
+  .v18-word{font-size:14px}
+  .v18-sub{font-size:10.5px}
+  .view-switch{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  .view-btn{flex:0 0 auto;padding:8px 12px;font-size:12px}
+  .toolbar{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:6px}
+  .toolbar button{flex:0 0 auto;white-space:nowrap}
+  .v18-kpi .n{font-size:20px}
+  .v18-chart{height:44px}
+  .v18-hero{padding:16px 16px 14px;border-radius:16px}
+  .ticket-body{grid-template-columns:auto 1fr!important;justify-content:start!important;column-gap:10px!important}
+}
+/* ===== كارت حجز قابل للفتح + تعديل مباشر ===== */
+.bk-sum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px 10px;font-size:12px}
+.bk-time{font-weight:800;color:var(--navy);font-family:'IBM Plex Mono',monospace;background:var(--teal-wash);border:1px solid var(--teal-soft);border-radius:8px;padding:2px 8px;direction:ltr}
+.bk-who{font-weight:700}
+.bk-tour{color:var(--ink-soft);font-size:11.5px;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-pick{color:var(--ink-soft);font-size:11.5px}
+.bk-nopick{color:#A94B2C;font-weight:700}
+.bk-pax{font-size:11.5px;color:var(--ink-soft)}
+.bk-chev{margin-inline-start:auto;border:1px solid var(--line);background:#fff;border-radius:8px;min-width:30px;height:26px;cursor:pointer;font-weight:800;color:var(--navy);font-size:13px;line-height:1}
+.bk-chev:hover{border-color:var(--teal);color:#0E5E52}
+.bk-detail{display:none}
+.ticket-card.open .bk-detail{display:block}
+.bk-pencil{border:none;background:transparent;cursor:pointer;font-size:11px;opacity:.5;margin-inline-start:6px;padding:0 2px;line-height:1}
+.bk-pencil:hover{opacity:1}
+.bk-edit{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.bk-inp{width:96px;padding:3px 6px;font-size:12px;border:1px solid var(--teal);border-radius:6px;font-family:inherit}
+.bk-save,.bk-cancel{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:11px;padding:2px 7px;font-weight:700}
+.bk-save{color:#0E6E5C;border-color:var(--teal-soft)}
+.bk-commwrap{border-top:1px dashed var(--line);margin:0 16px}
+.bk-commtoggle{width:100%;text-align:start;background:transparent;border:none;padding:9px 0;font-size:11.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;font-family:inherit}
+.bk-commbody{display:none;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-soft);padding:0 0 10px}
+.bk-commwrap.open .bk-commbody{display:flex}
+.bk-empty{color:var(--ink-soft)}
+.bk-ticketbtn{border:1px solid var(--teal-soft);background:var(--teal-wash);color:#0E5E52;border-radius:8px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+/* ===== التيكيت ===== */
+#v18TicketOverlay{position:fixed;inset:0;background:rgba(15,61,68,.55);z-index:9998;display:none;overflow:auto;padding:18px}
+#v18TicketOverlay.show{display:block}
+.tk-bar{max-width:720px;margin:0 auto 10px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.tk-bar button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.tk-bar button.primary{background:#fff;color:var(--navy);border-color:#fff}
+.tk-sheet{max-width:720px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;color:#1B262B}
+.tk-head{background:#0F3D44;color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.tk-brand{display:flex;align-items:center;gap:12px}
+.tk-mark{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.6px;font-family:'IBM Plex Mono',monospace}
+.tk-brand h2{margin:0;font-size:16px;letter-spacing:.3px;font-family:'Cairo',sans-serif}
+.tk-brand p{margin:2px 0 0;font-size:11px;color:#A9C6CB}
+.tk-ref{text-align:right}
+.tk-ref .k{font-size:9px;letter-spacing:1.2px;color:#9FBDC2}
+.tk-ref .v{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;margin-top:3px;direction:ltr}
+.tk-strip{background:#0B2F35;color:#CFE3E5;font-size:10px;letter-spacing:2px;padding:8px 24px;text-transform:uppercase}
+.tk-body{padding:20px 24px 6px}
+.tk-hello{font-size:14px;margin:0 0 4px}
+.tk-sub{font-size:11.5px;color:#5E7076;margin:0 0 14px}
+.tk-tour{border:1px solid #E5DFD2;border-radius:12px;padding:13px 15px;margin-bottom:12px}
+.tk-tour .t{font-size:14.5px;font-weight:700;line-height:1.4}
+.tk-tour .o{font-size:12px;color:#5E7076;margin-top:4px}
+.tk-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.tk-cell{border:1px solid #E5DFD2;border-radius:12px;padding:10px 13px}
+.tk-cell .k{font-size:9px;letter-spacing:1.1px;color:#5E7076;text-transform:uppercase}
+.tk-cell .v{font-size:13.5px;font-weight:700;margin-top:3px}
+.tk-pick{background:#F3F8F7;border:1px solid #CFE5E0;border-radius:12px;padding:13px 15px;display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:12px}
+.tk-pick .k{font-size:9px;letter-spacing:1.1px;color:#4C7B74;text-transform:uppercase}
+.tk-pick .v{font-size:14px;font-weight:700;margin-top:3px}
+.tk-pick .time{font-size:23px;font-weight:800;color:#126F65;font-family:'IBM Plex Mono',monospace;direction:ltr}
+.tk-incl{font-size:11.5px;color:#5E7076;line-height:1.8;margin:0 0 12px}
+.tk-incl b{color:#1B262B}
+.tk-perf{height:0;border-top:2px dashed #DCD5C6;margin:0 24px;position:relative}
+.tk-perf:before,.tk-perf:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:#fff}
+.tk-perf:before{inset-inline-start:-34px}.tk-perf:after{inset-inline-end:-34px}
+.tk-foot{background:#FBF9F3;padding:16px 24px 20px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.tk-foot .l{font-size:11px;color:#5E7076;line-height:1.7}
+.tk-foot .l b{color:#1B262B}
+.tk-foot .sig{font-size:10.5px;color:#5E7076;text-align:right}
+.tk-foot .sig b{display:block;font-size:12.5px;color:#0F3D44;margin-bottom:2px}
+.tk-sheet[dir="rtl"] .tk-ref{text-align:left}
+@media print{
+  body>*:not(#v18TicketOverlay){display:none!important}
+  #v18TicketOverlay{position:static;background:#fff;padding:0;display:block!important;overflow:visible}
+  .tk-bar{display:none!important}
+  .tk-sheet{max-width:none;border-radius:0;box-shadow:none}
+}
+/* صف الإجراءات السفلي في الكارت */
+.bk-actionrow{border-top:1px dashed var(--line);padding:10px 14px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bk-actions{display:flex;gap:8px;flex-wrap:wrap}
+.bk-act{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font-size:11.5px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
+.bk-act:hover{border-color:var(--teal);color:#0E5E52}
+.bk-act.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bk-act.pri:hover{background:var(--navy-2);color:#fff}
+.bk-note{font-size:10.5px;color:var(--ink-soft);line-height:1.5;max-width:320px}
+
 </style>
 </head>
 <body>
@@ -247,23 +449,22 @@ button:hover{opacity:0.9;}
 <div id="v17ModeBar"></div>
 
   <div class="header">
-    <div>
-      <div class="header-title-row">
-        <svg class="header-icon" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path fill="var(--navy)" d="M195,95 C194,102 193,109 192,115 C185,122 175,130 165,135 C158,138 150,136 145,140 C148,148 150,157 150,165 C147,172 144,177 140,180 C137,183 134,185 130,185 L60,185 C55,185 52,180 50,175 C44,163 40,152 40,140 C39,127 38,113 38,100 Q45,90 42.5,84 Q40,78 45,73 Q50,68 47.5,62 Q45,56 50.5,52 Q56,48 54,42 Q52,36 58,33 Q64,30 62,25 Q60,20 66,18 L72,16 C74,15 76,14 78,14 L82,2 L95,18 C98,19 99,19 100,20 C104,24 107,29 110,35 C120,42 130,48 140,55 C150,62 162,68 170,75 C178,81 187,88 195,95 Z"/>
-          <circle cx="97" cy="47" r="3" fill="var(--surface)"/>
-        </svg>
-        <h1>لوحة تشغيل رحلات الخيول</h1>
-        <span id="versionBadge" style="background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;font-family:'IBM Plex Mono',monospace;">v17 تجريبي</span>
+    <div class="v18-brand">
+      <div class="v18-mark">LHS</div>
+      <div>
+        <div class="v18-word">LILIE HORSE STABLE</div>
+        <div class="v18-sub">لوحة تشغيل رحلات الخيول · الغردقة</div>
       </div>
-      <p>حجوزات الحصان بالصحراء والسباحة مع الخيل في البحر الأحمر</p>
     </div>
-    <div style="display:flex;align-items:center;gap:12px;">
-      <button class="secondary" id="langToggleBtn" style="min-width:56px;">EN</button>
+    <div class="v18-head-right">
+      <span class="v18-chip" id="v18DateChip">—</span>
+      <span class="v18-chip" id="v18CapChip">—</span>
+      <button class="secondary" id="langToggleBtn" style="min-width:52px;">EN</button>
       <div class="capacity-box">
         <label>عدد الخيول المتاحة يوميًا</label>
         <input type="number" id="capacityInput" min="1" value="8">
       </div>
+      <span id="versionBadge">v17</span>
     </div>
   </div>
 
@@ -275,6 +476,7 @@ button:hover{opacity:0.9;}
   </div>
 
   <div id="bookingsView">
+    <div id="v18Hero" class="v18-hero"></div>
     <div class="stats" id="statsRow"></div>
     <div class="stats stats-secondary" id="statsRowMoney"></div>
 
@@ -292,7 +494,7 @@ button:hover{opacity:0.9;}
       <button class="secondary" id="uploadBookingsTextBtn">📄 رفع ملف حجوزات (نص إيميلات)</button>
       <button class="secondary" id="batchPasteBtn">📥 لصق إيميلات دفعة واحدة</button>
       <button class="secondary" id="bulkPickupBtn">⏱ إدخال البيك اب بالجملة</button>
-      <button class="secondary" id="gmailSettingsBtn">🔗 ربط Gmail (لسحب الفنادق)</button>
+      <button class="secondary" id="gmailSettingsBtn">🔗 إعداد Gmail (Client ID وتسجيل الدخول)</button>
       <button class="secondary" id="gmailSyncBtn">🔄 سحب حجوزات Gmail</button>
     </div>
 
@@ -334,9 +536,11 @@ button:hover{opacity:0.9;}
         <input type="number" id="rateInputGBP" min="0" step="0.01" value="1" style="width:90px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-family:'IBM Plex Mono',monospace;">
       </span>
     </div>
-        <div class="section-title" style="margin-top:20px;">حسابات الشهر: الترانسفير / الخيل / الجمال</div>
-    <p class="notice">تلات حسابات جانب بعض، كل واحد بالمعادلة بتاعته: <b>قبل الخصم − الخصومات والتحصيلات = الصافي</b>. الأرقام هنا هي نفس أرقام الكروت اللي تحت بالظبط، بس متجمعة في حساب واحد بدل ما تلمّها بنفسك من ١٥ كارت. الحساب اللي بتختاره بيفتح كشف حركة كامل تحته.</p>
+        <div class="section-title" style="margin-top:20px;">حسابات الشهر: الترانسفير / الخيل / الجمال / التصوير</div>
+    <p class="notice">أربع حسابات جانب بعض، كل واحد بالمعادلة بتاعته: <b>قبل الخصم − الخصومات والتحصيلات = الصافي</b>. الأرقام هنا هي نفس أرقام الكروت اللي تحت بالظبط، بس متجمعة في حساب واحد بدل ما تلمّها بنفسك من ١٥ كارت. فلوس التصوير مش إيراد للخيل ولا للجمال، ليها حسابها لوحدها مع المصور. الحساب اللي بتختاره بيفتح كشف حركة كامل تحته.</p>
     <div id="accountsPanel"></div>
+    <div class="section-title" style="margin-top:20px;">ملخص الشهر (الأرقام اللي مش موجودة في كروت الحسابات فوق)</div>
+    <p class="notice">الكروت اللي كانت هنا وبتتكرر مع كروت الحسابات فوق اتشالت: تحصيل النقل، خصومات السواقين، خصومات وتكلفة تشغيل الخيل، تكلفة الجمال التلقائية، والتحصيل الذاتي — أرقامها بالتفصيل في كروت الحسابات. اللي فاضل هنا هو اللي مش في كروت الحسابات.</p>
 
     <div class="stats" id="monthlyStats"></div>
     <div class="section-title">تفصيل المصاريف حسب النوع (كل نوع في مربع لوحده)</div>
@@ -356,6 +560,7 @@ button:hover{opacity:0.9;}
         <option value="exp:نقل ومواصلات">مصروف نقل (حساب الترانسفير)</option>
         <option value="exp:تشغيل يومي">مصروف تشغيل (حساب الخيل)</option>
         <option value="exp:تشغيل الجمال">مصروف تشغيل الجمال (حساب الجمال)</option>
+        <option value="exp:حساب المصور">دفعة للمصور (حساب التصوير)</option>
         <option value="col:offset">تحصيل ترانسفير (خصم من النقل)</option>
         <option value="col:profit">تحصيل ذاتي (إيراد + خصم تشغيل)</option>
         <option value="ded:transport">خصم سواق (من النقل)</option>
@@ -587,6 +792,7 @@ button:hover{opacity:0.9;}
           <option value="نقل ومواصلات">نقل ومواصلات</option>
           <option value="تشغيل يومي">تشغيل يومي (علف، أدوات)</option>
           <option value="تشغيل الجمال">تشغيل الجمال (مصروف يدوي)</option>
+          <option value="حساب المصور">حساب المصور (دفعة للمصور)</option>
           <option value="صيانة">صيانة</option>
           <option value="رواتب">رواتب وعمالة</option>
           <option value="أخرى">أخرى</option>
@@ -5008,26 +5214,19 @@ function renderMonthlyView(){
   document.getElementById('rateRow').style.display = usedForeignCurrencies.size ? 'flex' : 'none';
 
   document.getElementById('monthlyStats').innerHTML = `
-    <div class="stat-card money"><div class="num mono">${fmtMoney(netRevenue,cur)}</div><div class="lbl">صافي الإيرادات من GetYourGuide (بعد العمولة)</div></div>
-    <div class="stat-card expense"><div class="num mono">${fmtMoney(totalExpenses,expCur)}</div><div class="lbl">إجمالي المصاريف (بعد خصم التحصيل والخصومات من النقل والتشغيل)</div></div>
+    <div class="stat-card money"><div class="num mono">${fmtMoney(netRevenue,cur)}</div><div class="lbl">${t('صافي إيرادات GetYourGuide بعد عمولة المنصة')}</div></div>
+    <div class="stat-card expense"><div class="num mono">${fmtMoney(totalExpenses,expCur)}</div><div class="lbl">${t('إجمالي مصاريف الشهر - كل الفئات بعد التحصيل والخصومات')}</div></div>
     <div class="stat-card profit"><div class="num mono">${fmtMoney(profit,expCur)}</div><div class="lbl">${t('صافي الربح بعد خصم المصاريف')}${cur!==expCur?` (${t('بعد تحويل الإيرادات لـ')} ${expCur})`:''}</div></div>
-    <div class="stat-card"><div class="num mono">${fmtMoney(collectionsTotal,expCur)}</div><div class="lbl">تحصيل مخصوم من مصاريف النقل</div></div>
-    <div class="stat-card money"><div class="num mono">${fmtMoney(profitCollectionsTotal,expCur)}</div><div class="lbl">تحصيل حصلته بنفسك - داخل كإيراد وخصم من تشغيل الهورس</div></div>
-    <div class="stat-card"><div class="num mono">${fmtMoney(transportDeductionsTotal,expCur)}</div><div class="lbl">خصومات سواقين مخصومة من تشغيل النقل</div></div>
-    <div class="stat-card expense"><div class="num mono">${fmtMoney(staffDeductionsTotal,expCur)}</div><div class="lbl">خصومات موظفين مخصومة من إيرادات GetYourGuide</div></div>
-    <div class="stat-card"><div class="num mono">${fmtMoney(horseOpsDeductionsTotal,expCur)}</div><div class="lbl">خصومات مخصومة من تشغيل الخيل</div></div>
-    <div class="stat-card expense"><div class="num mono">${fmtMoney(autoOpsCostTotal,expCur)}</div><div class="lbl">${t('تكلفة تشغيل الهورس - من أول الشهر لحد النهاردة')}${isCurrentMonth?' ('+t('بتتحدث يوميًا')+')':''}</div></div>
-    ${isCurrentMonth ? `<div class="stat-card"><div class="num mono">${fmtMoney(autoOpsCostProjected,expCur)}</div><div class="lbl">متوقع لو باقي حجوزات الشهر اتنفذت كلها (للمعلومية بس، مش داخل في المصاريف)</div></div>` : ''}
-    <div class="stat-card expense"><div class="num mono">${fmtMoney(autoCamelOpsCostTotal,expCur)}</div><div class="lbl">🐪 ${t('تكلفة تشغيل الجمال - من أول الشهر لحد النهاردة')}${isCurrentMonth?' ('+t('بتتحدث يوميًا')+')':''}</div></div>
-    ${isCurrentMonth ? `<div class="stat-card"><div class="num mono">${fmtMoney(autoCamelOpsCostProjected,expCur)}</div><div class="lbl">🐪 ${t('متوقع لو باقي حجوزات الشهر اتنفذت كلها (للمعلومية بس، مش داخل في المصاريف)')}</div></div>` : ''}
-    <div class="stat-card money"><div class="num mono">${fmtMoney(noShowRevenue,cur)}</div><div class="lbl">${t('إيرادات حجوزات نو شو')} (${noShowBookings.length} ${t('حجز - فلوسها فاضلة معاك، مكسب صافي')})</div></div>
-    <div class="stat-card expense"><div class="num mono">${cancelledBookings.length}</div><div class="lbl">حجوزات كنسيل هذا الشهر (اتشالت من الإيراد بالكامل - GetYourGuide بيرجع فلوسها للعميل)</div></div>
-    <div class="stat-card expense"><div class="num mono">${fmtMoney(cameraFeeTotal,expCur)}</div><div class="lbl">📷 ${t('تحصيل الكاميرا (250 ج/فرد)')} - ${photoBookings.length} ${t('حجز فيه تصوير فري، منفصل عن الإيراد ومخصوم منه')}</div></div>
-    <div class="stat-card expense"><div class="num mono">${fmtMoney(djiCameraCostCur,cur)}</div><div class="lbl">🎥 ${t('تحصيل كاميرا DJI Action Camera')} (${fmtMoney(DJI_ADDON_CAMERA_COST,cur)}${t('/حجز')}) - ${djiBookings.length} ${t('حجز، من إجمالي')} ${fmtMoney(djiBookings.length*21,cur)} ${t('صافي بيدخل من الإضافة دي')}</div></div>
+    <div class="stat-card expense"><div class="num mono">${fmtMoney(staffDeductionsTotal,expCur)}</div><div class="lbl">${t('خصومات موظفين - بتتخصم من إيراد GetYourGuide')}</div></div>
+    ${isCurrentMonth ? `<div class="stat-card"><div class="num mono">${fmtMoney(autoOpsCostProjected,expCur)}</div><div class="lbl">${t('متوقع تشغيل الخيل لو باقي حجوزات الشهر اتنفذت (للمعلومية، مش داخل في المصاريف)')}</div></div>` : ''}
+    ${isCurrentMonth ? `<div class="stat-card"><div class="num mono">${fmtMoney(autoCamelOpsCostProjected,expCur)}</div><div class="lbl">🐪 ${t('متوقع تشغيل الجمال لو باقي حجوزات الشهر اتنفذت (للمعلومية، مش داخل في المصاريف)')}</div></div>` : ''}
+    <div class="stat-card money"><div class="num mono">${fmtMoney(noShowRevenue,cur)}</div><div class="lbl">${t('إيرادات حجوزات نو شو (فلوس فاضلة معاك)')} (${noShowBookings.length} ${t('حجز')})</div></div>
+    <div class="stat-card expense"><div class="num mono">${cancelledBookings.length}</div><div class="lbl">${t('حجوزات كنسيل الشهر - اتشالت من الإيراد بالكامل')}</div></div>
   `;
 
+
   const catCards = document.getElementById('categoryCards');
-  const knownOrder = ['نقل ومواصلات','تشغيل يومي','تشغيل الجمال','صيانة','رواتب','أخرى'];
+  const knownOrder = ['نقل ومواصلات','تشغيل يومي','تشغيل الجمال','حساب المصور','صيانة','رواتب','أخرى'];
   const existingKeys = Object.keys(categoryTotals);
   const allKeys = [...knownOrder.filter(k=>existingKeys.includes(k)), ...existingKeys.filter(k=>!knownOrder.includes(k))];
   if(!monthExpenses.length){
@@ -5334,6 +5533,23 @@ function render(){
   translateWholePage();
 }
 
+
+/* عناوين كروت الملخص الجديدة في الوضع الإنجليزي */
+if(typeof AR_EN==='object'){
+  Object.assign(AR_EN, {
+    'صافي إيرادات GetYourGuide بعد عمولة المنصة':'GetYourGuide net revenue (after platform fee)',
+    'إجمالي مصاريف الشهر - كل الفئات بعد التحصيل والخصومات':'Total month expenses - all categories after collections and deductions',
+    'خصومات موظفين - بتتخصم من إيراد GetYourGuide':'Staff deductions - taken off GetYourGuide revenue',
+    'متوقع تشغيل الخيل لو باقي حجوزات الشهر اتنفذت (للمعلومية، مش داخل في المصاريف)':'Projected horse ops if the rest of the month runs (info only, not in expenses)',
+    'متوقع تشغيل الجمال لو باقي حجوزات الشهر اتنفذت (للمعلومية، مش داخل في المصاريف)':'Projected camel ops if the rest of the month runs (info only, not in expenses)',
+    'إيرادات حجوزات نو شو (فلوس فاضلة معاك)':'No-show booking revenue (money you kept)',
+    'حجوزات كنسيل الشهر - اتشالت من الإيراد بالكامل':'Cancelled bookings this month - removed from revenue',
+    'تحصيل الكاميرا (تصوير فري)':'Camera collection (free photos)',
+    'حجز، منفصل عن الإيراد ومخصوم منه':'booking(s), separate from revenue and deducted from it',
+    'حجز':'booking(s)',
+    'صافي داخل من الإضافة':'net in from this add-on'
+  });
+}
 /* ===================== v17: حسابات الشهر (ترانسفير/خيل/جمال) + إضافة سريعة + كشف حساب + إدخال البيك اب بالجملة ===================== */
 const V17_LIVE_KEY = 'horse-ops-data';
 const V17_TEST_KEY = 'horse-ops-data-v17';
@@ -5411,6 +5627,7 @@ function v17CopyLiveToTest(){
 
 /* ---------- حسابات الشهر: ترانسفير / خيل / جمال ---------- */
 const V17_CAMEL_CAT = 'تشغيل الجمال';
+const V17_PHOTO_CAT = 'حساب المصور';
 function v17RenderAccountsPanel(){
   const host=document.getElementById('accountsPanel'); if(!host) return;
   if(typeof computeMonthStats!=='function' || !currentMonth) return;
@@ -5425,6 +5642,12 @@ function v17RenderAccountsPanel(){
   const camelManual=s.categoryTotals[V17_CAMEL_CAT] || 0;
   const camelManualCount=s.monthExpenses.filter(e=>e.category===V17_CAMEL_CAT).length;
   const camelNet=camelAuto + camelManual;
+  const photoCamera=s.cameraFeeTotal;
+  const photoDji=s.djiCameraCostInExpCur;
+  const photoIn=photoCamera + photoDji;
+  const photoPaid=s.categoryTotals[V17_PHOTO_CAT] || 0;
+  const photoDue=photoIn - photoPaid;
+  const photoMoves=s.monthExpenses.filter(e=>e.category===V17_PHOTO_CAT).length;
   const transferNet=s.categoryTotals[s.transportKey] || 0;
   const opsCardNet=s.categoryTotals[s.dailyOpsKey] || 0;
   const horseBookings=s.monthBookings.filter(b=>b.type!=='camel' && b.status!=='cancelled');
@@ -5465,21 +5688,33 @@ function v17RenderAccountsPanel(){
      + '<div class="acc-line"><span>حجوزات جمال الشهر ده</span><b>'+camelBookings.length+'</b></div>'
      + '<div class="acc-line"><span>مشاركين الجمال</span><b>'+camelPax+'</b></div>'
      + '<p class="acc-note">التلقائي بيتحسب من الحجوزات لحد النهاردة، واليدوي بتضيفه من "إضافة مصروف" (فئة تشغيل الجمال) أو من الإضافة السريعة. المصروف اليدوي فئة مستقلة في المصاريف، مش بيتخصم منه تحصيل ولا خصومات.</p></div>'
+   + '<div class="account-card photo"><h4>🎥 حساب التصوير (المصور)</h4>'
+     + '<div class="acc-net">'+m(photoDue, expCur)+'</div>'
+     + '<div class="acc-line"><span>تحصيل تصوير فري (كاميرا) — '+s.photoBookings.length+' حجز</span><b>'+m(photoCamera, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>تحصيل إضافة كاميرا DJI — '+s.djiBookings.length+' حجز</span><b>'+m(photoDji, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>إجمالي اللي دخل لحساب المصور</span><b>'+m(photoIn, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>صافي داخل لك من إضافة DJI (بعد خصم الـ'+fmtMoney(DJI_ADDON_CAMERA_COST, s.cur)+')</span><b>'+fmtMoney(s.djiBookings.length*11, s.cur)+'</b></div>'
+     + '<div class="acc-line"><span>مدفوع للمصور (فئة حساب المصور) — '+photoMoves+' حركة</span><b>− '+m(photoPaid, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>المتبقي للمصور</span><b>'+m(photoDue, expCur)+'</b></div>'
+     + '<p class="acc-note">الفلوس دي مش إيراد للخيل ولا للجمال: هي متخصومة من إيراد GetYourGuide أصلاً (زي النظام الحالي بالظبط). أي دفعة للمصور بتتسجل مصروف في فئة "حساب المصور" فبتقلل الربح. لو الرقم بالسالب يبقى اتدفع للمصور أكتر من اللي اتحصّل.</p></div>'
    + '<div class="account-card shared"><h4>🧮 مطابقة مع كروت المصاريف</h4>'
      + '<div class="acc-net">'+m(sumAccounts, expCur)+'</div>'
      + '<div class="acc-line"><span>كارت "تشغيل يومي" (خيل + جمال تلقائي بعد الخصومات)</span><b>'+m(opsCardNet, expCur)+'</b></div>'
      + '<div class="acc-line"><span>كارت "تشغيل الجمال" اليدوي</span><b>'+m(camelManual, expCur)+'</b></div>'
      + '<div class="acc-line"><span>مجموع الكارتين</span><b>'+m(sumCards, expCur)+'</b></div>'
      + '<div class="acc-line"><span>مجموع حساب الخيل + حساب الجمال</span><b>'+m(sumAccounts, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>تحصيل التصوير المتخصوم من إيراد GetYourGuide</span><b>'+m(photoIn, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>مدفوعات المصور (داخل إجمالي المصاريف)</span><b>'+m(photoPaid, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>المتبقي للمصور</span><b>'+m(photoDue, expCur)+'</b></div>'
      + '<div class="acc-line"><span>الحالة</span><b>'+(Math.abs(sumCards-sumAccounts)<0.01 ? 'مطابق ✅' : 'فرق '+(sumAccounts-sumCards).toFixed(2))+'</b></div>'
-     + '<p class="acc-note">الكارت ده مش حساب جديد، ده مطابقة بس: بيوريك إن مجموع كارت الخيل + كارت الجمال = نفس أرقام كروت المصاريف تحت، من غير أي فرق.</p></div>'
+     + '<p class="acc-note">الكارت ده مش حساب جديد، ده مطابقة بس: بيوريك إن مجموع كارت الخيل + كارت الجمال = نفس أرقام كروت المصاريف تحت، وإن تحصيل التصوير = نفس المبلغ المتخصوم من الإيراد. مدفوعات المصور هي الحاجة الوحيدة اللي بتزيد المصاريف فعلاً.</p></div>'
    + '</div>';
 }
 
 /* ---------- كشف الحساب ---------- */
 let v17LedgerAcc='transfer';
 function v17LedgerTabsHTML(){
-  const tabs=[['transfer','🚐 الترانسفير'],['horse','🐎 الخيل'],['camel','🐪 الجمال'],['other','مصاريف تانية'],['all','الكل']];
+  const tabs=[['transfer','🚐 الترانسفير'],['horse','🐎 الخيل'],['camel','🐪 الجمال'],['photo','🎥 التصوير'],['other','مصاريف تانية'],['all','الكل']];
   return tabs.map(x=>'<div class="lt '+(v17LedgerAcc===x[0]?'active':'')+'" data-lt="'+x[0]+'">'+x[1]+'</div>').join('');
 }
 function v17LedgerData(){
@@ -5488,7 +5723,7 @@ function v17LedgerData(){
   const toExp=(amount,cur)=> (cur||expCur)===expCur ? (amount||0) : (amount||0)*getRateFor(cur);
   const rows=[];
   s.monthExpenses.forEach(e=>{
-    const g = e.category===s.transportKey ? 'transfer' : (e.category===s.dailyOpsKey ? 'horse' : (e.category===V17_CAMEL_CAT ? 'camel' : 'other'));
+    const g = e.category===s.transportKey ? 'transfer' : (e.category===s.dailyOpsKey ? 'horse' : (e.category===V17_CAMEL_CAT ? 'camel' : (e.category===V17_PHOTO_CAT ? 'photo' : 'other')));
     rows.push({date:e.date, g:g, kind:'مصروف', label:(e.note? e.note+' — ':'')+e.category, debit:toExp(e.amount,e.currency), credit:0});
   });
   s.monthCollections.forEach(c=>{
@@ -5503,6 +5738,8 @@ function v17LedgerData(){
   });
   if(s.autoOpsCostTotal>0) rows.push({date:todayStr(), g:'horse', kind:'تلقائي', label:'تكلفة تشغيل الخيل من الحجوزات (لحد النهاردة)', debit:s.autoOpsCostTotal, credit:0, auto:true});
   if(s.autoCamelOpsCostTotal>0) rows.push({date:todayStr(), g:'camel', kind:'تلقائي', label:'تكلفة تشغيل الجمال من الحجوزات (لحد النهاردة)', debit:s.autoCamelOpsCostTotal, credit:0, auto:true});
+  if(s.cameraFeeTotal>0) rows.push({date:todayStr(), g:'photo', kind:'تحصيل تصوير', label:'تحصيل تصوير فري (كاميرا) — '+s.photoBookings.length+' حجز (لحد النهاردة)', debit:0, credit:s.cameraFeeTotal, auto:true});
+  if(s.djiCameraCostInExpCur>0) rows.push({date:todayStr(), g:'photo', kind:'تحصيل تصوير', label:'تحصيل إضافة كاميرا DJI — '+s.djiBookings.length+' حجز', debit:0, credit:s.djiCameraCostInExpCur, auto:true});
   const filtered=rows.filter(r=> v17LedgerAcc==='all' ? true : r.g===v17LedgerAcc)
     .sort((a,b)=> a.date===b.date ? 0 : (a.date<b.date?-1:1));
   let bal=0;
@@ -5516,7 +5753,7 @@ function v17RenderLedger(){
   const tabs=document.getElementById('ledgerTabs'); if(tabs) tabs.innerHTML=v17LedgerTabsHTML();
   if(typeof computeMonthStats!=='function' || !currentMonth) return;
   const d=v17LedgerData(), m=fmtMoney;
-  const groupLbl={transfer:'الترانسفير',horse:'الخيل',camel:'الجمال',other:'مصاريف تانية'};
+  const groupLbl={transfer:'الترانسفير',horse:'الخيل',camel:'الجمال',photo:'التصوير',other:'مصاريف تانية'};
   if(!d.rows.length){ host.innerHTML='<div class="empty">مفيش حركات مسجلة في الحساب ده الشهر ده.</div>'; return; }
   const cols = v17LedgerAcc==='all' ? 7 : 6;
   host.innerHTML = '<table class="ledger-table"><thead><tr><th>التاريخ</th>'
@@ -5533,15 +5770,16 @@ function v17RenderLedger(){
     + '<td class="num">− '+m(d.totalCredit,d.expCur)+'</td><td class="num">'+m(d.net,d.expCur)+'</td></tr>'
     + '</tbody></table>'
     + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;">'
-    + '<button class="secondary" id="ledgerExportBtn">⬇️ تصدير الكشف إكسيل</button>'
-    + '<span style="font-size:12px;color:var(--ink-soft);">الصافي = المدين ناقص الدائن. لحساب الترانسفير أو الخيل المفروض يطابق كارت الحساب فوق.</span></div>';
+    + '<span style="font-size:12px;color:var(--ink-soft);">الصافي = المدين ناقص الدائن. لحساب الترانسفير أو الخيل المفروض يطابق كارت الحساب فوق. للتصدير استخدم "تصدير شيت إكسيل للمحاسب" من صفحة الحجوزات — فيه نفس الحركات (مصاريف/تحصيل/خصومات) بكل تفاصيلها.</span>'
+    + (v17LedgerAcc==='photo' ? '<span style="font-size:12px;color:var(--clay);font-weight:700;">في حساب التصوير: الدائن = اللي اتحصّل للمصور، والمدين = اللي اتدفع له. الرصيد بالسالب معناه إن ده المتبقي ليه عندك.</span>' : '')
+    + '</div>';
   const ex=document.getElementById('ledgerExportBtn'); if(ex) ex.onclick=v17ExportLedger;
 }
 function v17ExportLedger(){
   if(typeof XLSX==='undefined'){ alert('مكتبة الإكسيل مش متحملة (محتاج نت أول مرة). جرّب تحديث الصفحة.'); return; }
   try{
     const d=v17LedgerData();
-    const groupLbl={transfer:'الترانسفير',horse:'الخيل',camel:'الجمال',other:'مصاريف تانية'};
+    const groupLbl={transfer:'الترانسفير',horse:'الخيل',camel:'الجمال',photo:'التصوير',other:'مصاريف تانية'};
     const aoa=[['التاريخ','الحساب','النوع','البيان','مدين','دائن','الرصيد']];
     d.rows.forEach(r=>aoa.push([r.date, groupLbl[r.g]||r.g, r.kind, r.label||'', r.debit||0, r.credit||0, r.balance]));
     aoa.push(['','','','الإجمالي', d.totalDebit, d.totalCredit, d.net]);
@@ -5887,6 +6125,379 @@ async function v17GmailSync(){
     + '<br><span style="color:var(--ink-soft);">آخر سحب: '+new Date().toLocaleString('en-GB')+'</span>'
     + (lines.length? '<br>'+lines.map(l=>escapeHtml(l)).join('<br>') : '');
 }
+
+
+/* ===================== v18: هيرو الصفحة الرئيسية بنفس لغة التيكيت ===================== */
+function v18RenderHero(){
+  const host=document.getElementById('v18Hero'); if(!host) return;
+  if(typeof computeMonthStats!=='function') return;
+  const mk=currentMonth || monthKey(todayStr());
+  const s=computeMonthStats(mk);
+  const today=todayStr();
+  const todayB=bookings.filter(b=>b.date===today && b.status!=='cancelled');
+  const todayPax=todayB.reduce((x,b)=>x+(b.participants||0),0);
+  const parts=mk.split('-').map(Number), y=parts[0], m=parts[1];
+  const days=new Date(y,m,0).getDate();
+  let max=1; const arr=[];
+  for(let d=1;d<=days;d++){
+    const ds=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const n=bookings.filter(b=>b.date===ds && b.status!=='cancelled').reduce((x,b)=>x+(b.participants||0),0);
+    arr.push({ds:ds,n:n});
+    if(n>max) max=n;
+  }
+  const bars=arr.map(function(c){
+    return '<i class="'+(c.ds===today?'on':'')+'" style="height:'+Math.max(3,Math.round(c.n/max*100))+'%" title="'+c.ds+' · '+c.n+'"></i>';
+  }).join('');
+  const over=todayPax>capacity;
+  const big=function(amount,cur){ return fmtMoney(amount,cur).replace(' '+cur,''); };
+  host.innerHTML =
+    '<div class="v18-kpis">'
+    + '<div class="v18-kpi accent"><div class="n">'+big(s.profit,s.expCur)+'</div><div class="l">صافي الربح · '+s.expCur+'</div></div>'
+    + '<div class="v18-kpi"><div class="n">'+big(s.netRevenue,s.cur)+'</div><div class="l">إيراد GetYourGuide · '+s.cur+'</div></div>'
+    + '<div class="v18-kpi"><div class="n">'+big(s.totalExpenses,s.expCur)+'</div><div class="l">مصاريف الشهر · '+s.expCur+'</div></div>'
+    + '<div class="v18-kpi"><div class="n">'+todayB.length+'</div><div class="l">حجوزات النهاردة · '+todayPax+' مشارك</div></div>'
+    + '</div>'
+    + '<div class="v18-chartband"><div class="v18-chart">'+bars+'</div>'
+    + '<div class="v18-chartlbl"><span>'+escapeHtml(fmtMonthArabic(mk))+' — كل عمود يوم، وطوله بعدد المشاركين</span>'
+    + (over ? '<span class="v18-warn">⚠ الطلب '+todayPax+' / '+capacity+' خيول</span>' : '<span>الخيول النهاردة '+todayPax+' / '+capacity+'</span>')
+    + '</div></div>';
+}
+function v18Chips(){
+  const d=document.getElementById('v18DateChip'); if(d) d.textContent=fmtDateArabic(todayStr());
+  const c=document.getElementById('v18CapChip');
+  if(c){
+    const pax=bookings.filter(b=>b.date===todayStr() && b.status!=='cancelled').reduce((x,b)=>x+(b.participants||0),0);
+    c.textContent='الخيول '+pax+' / '+capacity;
+  }
+}
+const v18OrigRender = render;
+render = function(){
+  v18OrigRender.apply(this, arguments);
+  try{ v18RenderHero(); v18Chips(); }catch(e){ console.error('v18 hero', e); }
+};
+
+
+/* ===================== v18b: كارت حجز قابل للفتح + تعديل مباشر بالقلم ===================== */
+const v18OpenCards = new Set();
+const v18OpenComm = new Set();
+function v18CardKey(b, idx){ return (b && (b._id || b.reference)) ? String(b._id || b.reference) : ('i'+idx); }
+
+function v18Pencil(field, idx){
+  return '<button type="button" class="bk-pencil" data-inline="'+field+'" data-idx="'+idx+'" title="تعديل">✏️</button>';
+}
+function v18Row(label, valueHtml, field, idx){
+  return '<div class="t-label">'+label+'</div><div class="t-value">'+valueHtml+(field?v18Pencil(field,idx):'')+'</div>';
+}
+function v18EnhanceCards(){
+  const cards=document.querySelectorAll('#bookingsContainer .ticket-card');
+  cards.forEach(function(card){
+    if(card.dataset.v18done) return;
+    const cb=card.querySelector('.booking-select-cb');
+    if(!cb) return;
+    const idx=parseInt(cb.getAttribute('data-bidx'),10);
+    const b=bookings[idx];
+    if(!b) return;
+    card.dataset.v18done='1';
+    const key=v18CardKey(b, idx);
+
+    const header=card.querySelector('.ticket-header');
+    const body=card.querySelector('.ticket-body');
+    const footer=card.querySelector('.ticket-footer');
+    if(!body || !footer) return;
+
+    /* سطر الملخص + السهم */
+    const sum=document.createElement('div');
+    sum.className='bk-sum';
+    sum.innerHTML='<span class="bk-time">'+(escapeHtml(b.time)||'—')+'</span>'
+      + '<span class="bk-who">'+escapeHtml(b.customerName||'—')+'</span>'
+      + '<span class="bk-pick">'+(b.pickupTime? '⏱ '+escapeHtml(b.pickupTime) : '<span class="bk-nopick">بدون بيك اب</span>')
+        + (b.hotelName? ' · 🏨 '+escapeHtml(b.hotelName) : '')+'</span>'
+      + '<span class="bk-pax">👥 '+(b.participants||0)+'</span>'
+      + '<button type="button" class="bk-ticketbtn" data-tk="'+idx+'">🎫 تكيت</button>';
+    const chev=document.createElement('button');
+    chev.type='button'; chev.className='bk-chev';
+    chev.innerHTML=v18OpenCards.has(key)?'⌃':'⌄';
+    chev.setAttribute('aria-label','تفاصيل الحجز');
+    sum.appendChild(chev);
+    if(header && header.parentNode) header.parentNode.insertBefore(sum, header.nextSibling);
+
+    /* صفين منفصلين: وقت البيك اب + الفندق، بدل الصف المدمج */
+    let oldCombined=null;
+    body.querySelectorAll('.t-label').forEach(function(l){
+      if(l.textContent.indexOf('الفندق')!==-1 && l.textContent.indexOf('بيك')!==-1) oldCombined=l;
+    });
+    if(oldCombined && oldCombined.nextElementSibling){
+      const v=oldCombined.nextElementSibling;
+      const tmp=document.createElement('div');
+      tmp.innerHTML=v18Row('وقت البيك اب', escapeHtml(b.pickupTime||'—'), 'pickupTime', idx)
+        + v18Row('فندق البيك اب', escapeHtml(b.hotelName||'—'), 'hotel', idx)
+        + v18Row('المرشد', b.guide? escapeHtml(b.guide) : '<span class="bk-empty">—</span>', 'guide', idx);
+      const frag=document.createDocumentFragment();
+      while(tmp.firstChild) frag.appendChild(tmp.firstChild);
+      oldCombined.parentNode.insertBefore(frag, oldCombined);
+      oldCombined.remove(); v.remove();
+    }
+
+    /* أقلام على المشاركين والسعر */
+    body.querySelectorAll('.t-label').forEach(function(l){
+      const t=l.textContent.trim();
+      const v=l.nextElementSibling;
+      if(!v) return;
+      if(t.indexOf('المشاركين')!==-1 && !v.querySelector('.bk-pencil')) v.insertAdjacentHTML('beforeend', v18Pencil('pax', idx));
+      if(t.indexOf('السعر')!==-1 && !v.querySelector('.bk-pencil')) v.insertAdjacentHTML('beforeend', v18Pencil('price', idx));
+    });
+
+    /* بلوك العمولة القابل للفتح */
+    const comm=document.createElement('div');
+    comm.className='bk-commwrap';
+    const gross=(b.priceGross==null? null : Number(b.priceGross));
+    const net=(b.priceNet==null? null : Number(b.priceNet));
+    const commAmt=(gross!=null && net!=null)? (gross-net) : null;
+    const commPct=(gross && commAmt!=null)? Math.round(commAmt/gross*1000)/10 : null;
+    comm.innerHTML='<button type="button" class="bk-commtoggle">'
+      + 'العمولة والتفاصيل المالية '+(v18OpenComm.has(key)?'⌃':'⌄')+'</button>'
+      + '<div class="bk-commbody">'
+      + '<span>سعر البيع: <b>'+fmtMoney(gross, b.currency)+'</b></span>'
+      + '<span>الصافي لك: <b>'+fmtMoney(net, b.currency)+'</b></span>'
+      + '<span>العمولة: <b>'+(commAmt!=null? fmtMoney(commAmt, b.currency):'—')+'</b>'+(commPct!=null? ' ('+commPct+'%)':'')+'</span>'
+      + '</div>';
+
+    /* التفاصيل المطوية */
+    const detail=document.createElement('div');
+    detail.className='bk-detail';
+    detail.appendChild(body);
+    detail.appendChild(comm);
+    detail.appendChild(footer);
+    card.appendChild(detail);
+    /* صف الإجراءات السفلي: مراسلة العميل / تسجيل عدم حضور / طلب إلغاء (نفس أزرار الحالة الحالية، مش مسار تاني) */
+    const acts=document.createElement('div'); acts.className='bk-actions';
+    const msgBtn=document.createElement('button');
+    msgBtn.type='button'; msgBtn.className='bk-act pri'; msgBtn.textContent='✉️ مراسلة العميل';
+    msgBtn.addEventListener('click', function(e){ e.stopPropagation(); v18MessageGuest(idx); });
+    acts.appendChild(msgBtn);
+    const noShowBtn=footer.querySelector('[data-status="no_show"]');
+    const cancelBtn=footer.querySelector('[data-status="cancelled"]');
+    if(noShowBtn){
+      noShowBtn.textContent=(b.status==='no_show')?'إلغاء تسجيل عدم الحضور':'تسجيل عدم حضور';
+      noShowBtn.classList.add('bk-act');
+      acts.appendChild(noShowBtn);
+    }
+    if(cancelBtn){
+      cancelBtn.textContent=(b.status==='cancelled')?'إلغاء طلب الإلغاء':'طلب إلغاء';
+      cancelBtn.classList.add('bk-act');
+      acts.appendChild(cancelBtn);
+    }
+    const note=document.createElement('div');
+    note.className='bk-note';
+    note.textContent='التسجيل هنا في الداشبورد بس — مش بيغيّر الحجز على GetYourGuide.';
+    const actRow=document.createElement('div');
+    actRow.className='bk-actionrow';
+    actRow.appendChild(acts);
+    actRow.appendChild(note);
+    detail.appendChild(actRow);
+
+    if(v18OpenCards.has(key)) card.classList.add('open');
+    if(v18OpenComm.has(key)) comm.classList.add('open');
+
+    chev.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(v18OpenCards.has(key)) v18OpenCards.delete(key); else v18OpenCards.add(key);
+      card.classList.toggle('open');
+      chev.innerHTML=card.classList.contains('open')?'⌃':'⌄';
+    });
+    const ct=comm.querySelector('.bk-commtoggle');
+    ct.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(v18OpenComm.has(key)) v18OpenComm.delete(key); else v18OpenComm.add(key);
+      comm.classList.toggle('open');
+      ct.innerHTML='العمولة والتفاصيل المالية '+(comm.classList.contains('open')?'⌃':'⌄');
+    });
+  });
+}
+function v18InlineStart(btn){
+  const idx=parseInt(btn.getAttribute('data-idx'),10);
+  const field=btn.getAttribute('data-inline');
+  const b=bookings[idx]; if(!b) return;
+  const cell=btn.parentNode;
+  if(cell.querySelector('.bk-edit')) return;
+  const cur=(field==='pickupTime')? (b.pickupTime||'')
+    : (field==='hotel')? (b.hotelName||'')
+    : (field==='guide')? (b.guide||'')
+    : (field==='pax')? (b.participants||'')
+    : (field==='price')? ''
+    : '';
+  let html='<span class="bk-edit">';
+  if(field==='price'){
+    html+='<input class="bk-inp" data-f="gross" type="number" step="0.01" placeholder="سعر البيع" value="'+(b.priceGross==null?'':b.priceGross)+'">'
+      + '<input class="bk-inp" data-f="net" type="number" step="0.01" placeholder="الصافي" value="'+(b.priceNet==null?'':b.priceNet)+'">';
+  } else {
+    html+='<input class="bk-inp" data-f="v" type="'+(field==='pax'?'number':'text')+'" value="'+escapeHtml(String(cur))+'" '+(field==='pax'?'min="1" step="1"':'')+'>';
+  }
+  html+='<button type="button" class="bk-save" title="حفظ">✓</button><button type="button" class="bk-cancel" title="إلغاء">✕</button></span>';
+  const original=cell.innerHTML;
+  cell.innerHTML=html;
+  const inp=cell.querySelector('.bk-inp'); if(inp){ inp.focus(); inp.select&&inp.select(); }
+  cell.querySelector('.bk-cancel').addEventListener('click', function(){ cell.innerHTML=original; v18EnhanceCards(); });
+  const save=function(){
+    if(field==='price'){
+      const g=cell.querySelector('[data-f="gross"]').value.trim();
+      const n=cell.querySelector('[data-f="net"]').value.trim();
+      const gv=g===''? null : parseFloat(g);
+      const nv=n===''? null : parseFloat(n);
+      if((gv!==null && isNaN(gv)) || (nv!==null && isNaN(nv))){ alert('رقم غير صحيح'); return; }
+      b.priceGross=gv; b.priceNet=nv;
+    } else {
+      const val=cell.querySelector('[data-f="v"]').value;
+      if(field==='pax'){
+        const n=parseInt(val,10);
+        if(!n||n<1){ alert('عدد أفراد غير صحيح'); return; }
+        b.participants=n;
+      } else if(field==='pickupTime'){ b.pickupTime=(val||'').trim(); }
+      else if(field==='hotel'){ b.hotelName=(val||'').trim(); }
+      else if(field==='guide'){ b.guide=(val||'').trim(); }
+    }
+    syncBookingCollection(b);
+    saveData().then(function(){ render(); v17Toast('اتحفظ التعديل'); });
+  };
+  cell.querySelector('.bk-save').addEventListener('click', save);
+  cell.querySelectorAll('.bk-inp').forEach(function(i){
+    i.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); save(); } if(e.key==='Escape'){ cell.innerHTML=original; v18EnhanceCards(); } });
+  });
+}
+function v18MessageGuest(idx){
+  const b=bookings[idx]; if(!b) return;
+  const first=String(b.customerName||'').trim().split(' ')[0]||'';
+  const text='Hello '+first+', this is Lilie Horse Stable.';
+  if(b.phone){
+    window.open('https://api.whatsapp.com/send?phone='+b.phone+'&text='+encodeURIComponent(text),'_blank','noopener');
+    return;
+  }
+  if(b.email){
+    window.location.href='mailto:'+b.email+'?subject='+encodeURIComponent('Lilie Horse Stable - '+(b.reference||''))+'&body='+encodeURIComponent(text);
+    return;
+  }
+  alert('مفيش رقم واتساب ولا إيميل على الحجز ده. ضيفهم من القلم (فندق/وقت) أو من "تعديل الحجز". رقم الحجز: '+(b.reference||'—'));
+}
+document.addEventListener('click', function(e){
+  const p=e.target.closest ? e.target.closest('.bk-pencil') : null;
+  if(p){ e.stopPropagation(); v18InlineStart(p); }
+});
+const v18bOrigBookings = renderBookingsView;
+renderBookingsView = function(){
+  v18bOrigBookings.apply(this, arguments);
+  try{ v18EnhanceCards(); }catch(err){ console.error('v18b cards', err); }
+};
+
+
+/* ===================== v18c: تيكيت الضيف (إنجليزي افتراضي + نسخة عربية) ===================== */
+const V18_STABLE_ADDRESS = 'Lilie Horse Stable, Hurghada'; /* TODO: العنوان/لينك اللوكيشن من أحمد */
+function v18TicketDateEn(dateStr){
+  try{
+    const p=String(dateStr).split('-').map(Number);
+    const d=new Date(p[0], p[1]-1, p[2]);
+    return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  }catch(e){ return dateStr; }
+}
+function v18TicketTimeEn(t){
+  if(!t) return '—';
+  const p=String(t).split(':'); let h=parseInt(p[0],10); const m=p[1]||'00';
+  const ap=h>=12?'PM':'AM'; h=h%12; if(h===0) h=12;
+  return h+':'+m+' '+ap;
+}
+function v18TicketHTML(b, lang){
+  const ar=(lang==='ar');
+  const noTransfer=isWithoutTransfer(b.option) || !String(b.hotelName||'').trim();
+  const phone=(typeof stableContactPhone==='string' && stableContactPhone.trim())? '+'+stableContactPhone.replace(/[^0-9]/g,'') : '';
+  const dateTxt = ar ? fmtDateArabic(b.date) : v18TicketDateEn(b.date);
+  const timeTxt = ar ? (b.time||'—') : v18TicketTimeEn(b.time);
+  const pickTxt = b.pickupTime ? (ar ? b.pickupTime : v18TicketTimeEn(b.pickupTime)) : (ar?'هيتأكد قبل الرحلة':'To be confirmed');
+  const paxTxt = ar ? ((b.participants||0)+' فرد') : ((b.participants||0)+((b.participants===1)?' guest':' guests'));
+  const T = ar ? {
+      conf:'تأكيد حجز', ref:'رقم الحجز', hello:'أهلاً', helloEnd:'،',
+      thanks:'شكرًا لحجزك معانا — دي كل تفاصيل رحلتك. خلي التيكيت ده معاك.',
+      date:'التاريخ', time:'ميعاد الرحلة', pax:'عدد الأفراد', lang:'لغة المرشد',
+      pickFrom:'البيك اب من', beReady:'كن جاهز', meet:'تلاقينا في الإسطبل',
+      meetNote:'العنوان', incl:'يشمل:', bring:'خد معاك:',
+      inclTxt:'الترانسفير من وإلى الفندق، الحصان والمرشد، السباحة مع الخيل، شرح الأمان.',
+      bringTxt:'لبس السباحة، فوطة، والموبايل للصور.',
+      driver:'السواق هيستناك قدام الفندق قبل ميعاد البيك اب بحوالي ١٠ دقايق.',
+      contact:'لو حصل أي تغيير كلّمنا واتساب:', sign:'فريق ليلي هورس ستيبل', city:'الغردقة، مصر'
+    } : {
+      conf:'BOOKING CONFIRMATION', ref:'BOOKING REFERENCE', hello:'Hello ', helloEnd:',',
+      thanks:'Thank you for booking with us — here is everything for your ride. Please keep this ticket.',
+      date:'Date', time:'Ride time', pax:'Guests', lang:'Instructor language',
+      pickFrom:'Pickup from', beReady:'Be ready', meet:'Meet us at the stable',
+      meetNote:'Address', incl:'Included:', bring:'Please bring:',
+      inclTxt:'hotel pickup and drop-off, horse and guide, swimming with the horses, safety briefing.',
+      bringTxt:'swimwear, a towel, and your phone for photos.',
+      driver:'Our driver will be waiting in front of the hotel about 10 minutes before pickup time.',
+      contact:'If anything changes, message us on WhatsApp:', sign:'Lilie Horse Stable Team', city:'Hurghada, Egypt'
+    };
+  const dir = ar?'rtl':'ltr';
+  const langTxt = ar ? 'العربية' : 'English';
+  return '<div class="tk-sheet" dir="'+dir+'">'
+    + '<div class="tk-head"><div class="tk-brand"><div class="tk-mark">LHS</div><div><h2>'+(ar?'ليلي هورس ستيبل':'LILIE HORSE STABLE')+'</h2><p>'+(ar?'الغردقة · البحر الأحمر · مصر':'Hurghada · Red Sea · Egypt')+'</p></div></div>'
+    + '<div class="tk-ref"><div class="k">'+T.ref+'</div><div class="v">'+escapeHtml(b.reference||'—')+'</div></div></div>'
+    + '<div class="tk-strip">'+T.conf+'</div>'
+    + '<div class="tk-body">'
+    + '<p class="tk-hello">'+T.hello+'<b>'+escapeHtml(b.customerName||'')+'</b>'+T.helloEnd+'</p>'
+    + '<p class="tk-sub">'+T.thanks+'</p>'
+    + '<div class="tk-tour"><div class="t">'+escapeHtml(b.product||'')+'</div>'+(b.option?'<div class="o">'+escapeHtml(b.option)+'</div>':'')+'</div>'
+    + '<div class="tk-grid">'
+      + '<div class="tk-cell"><div class="k">'+T.date+'</div><div class="v">'+escapeHtml(dateTxt)+'</div></div>'
+      + '<div class="tk-cell"><div class="k">'+T.time+'</div><div class="v">'+escapeHtml(timeTxt)+'</div></div>'
+      + '<div class="tk-cell"><div class="k">'+T.pax+'</div><div class="v">'+escapeHtml(paxTxt)+'</div></div>'
+      + '<div class="tk-cell"><div class="k">'+T.lang+'</div><div class="v">'+(langDisplayName?escapeHtml(langDisplayName(b)):'English')+'</div></div>'
+    + '</div>'
+    + (noTransfer
+        ? '<div class="tk-pick"><div><div class="k">'+T.meet+'</div><div class="v">'+escapeHtml(V18_STABLE_ADDRESS)+'</div></div><div><div class="k">'+T.time+'</div><div class="time">'+escapeHtml(timeTxt)+'</div></div></div>'
+        : '<div class="tk-pick"><div><div class="k">'+T.pickFrom+'</div><div class="v">'+escapeHtml(b.hotelName||'—')+'</div></div><div><div class="k">'+T.beReady+'</div><div class="time">'+escapeHtml(pickTxt)+'</div></div></div>')
+    + '<p class="tk-incl"><b>'+T.incl+'</b> '+T.inclTxt+'<br><b>'+T.bring+'</b> '+T.bringTxt+'</p>'
+    + '</div>'
+    + '<div class="tk-perf"></div>'
+    + '<div class="tk-foot"><div class="l"><b>'+(noTransfer?T.meet:T.driver)+'</b>'+(noTransfer?'':'<br>')+(phone?'<br>'+T.contact+' <b>'+escapeHtml(phone)+'</b>':'')+'</div>'
+    + '<div class="sig"><b>'+T.sign+'</b>'+T.city+'</div></div>'
+    + '</div>';
+}
+function v18TicketLangToggle(idx, lang){
+  const b=bookings[idx]; if(!b) return;
+  const host=document.querySelector('#v18TicketOverlay .tk-holder');
+  if(!host) return;
+  host.innerHTML=v18TicketHTML(b, lang);
+  const bar=document.querySelector('#v18TicketOverlay .tk-bar');
+  if(bar) bar.setAttribute('data-lang', lang);
+  const langBtn=document.getElementById('v18TkLangBtn');
+  if(langBtn) langBtn.textContent = (lang==='ar') ? 'English' : 'العربية';
+}
+function v18OpenTicket(idx, lang){
+  const b=bookings[idx]; if(!b) return;
+  let ov=document.getElementById('v18TicketOverlay');
+  if(!ov){
+    ov=document.createElement('div'); ov.id='v18TicketOverlay';
+    ov.innerHTML='<div class="tk-bar">'
+      + '<button id="v18TkLangBtn" type="button">العربية</button>'
+      + '<button id="v18TkPrintBtn" class="primary" type="button">🖨 طباعة / PDF</button>'
+      + '<button id="v18TkCloseBtn" type="button">إغلاق</button>'
+      + '</div><div class="tk-holder"></div>';
+    document.body.appendChild(ov);
+    document.getElementById('v18TkCloseBtn').addEventListener('click', function(){ ov.classList.remove('show'); });
+    document.getElementById('v18TkPrintBtn').addEventListener('click', function(){ window.print(); });
+    document.getElementById('v18TkLangBtn').addEventListener('click', function(){
+      const cur=(ov.querySelector('.tk-bar').getAttribute('data-lang')||'en');
+      v18TicketLangToggle(v18TicketCurrentIdx, cur==='ar'?'en':'ar');
+    });
+    ov.addEventListener('click', function(e){ if(e.target===ov) ov.classList.remove('show'); });
+  }
+  window.v18TicketCurrentIdx=idx;
+  ov.querySelector('.tk-bar').setAttribute('data-lang', lang||'en');
+  ov.querySelector('.tk-holder').innerHTML=v18TicketHTML(b, lang||'en');
+  const lb=document.getElementById('v18TkLangBtn'); if(lb) lb.textContent=(lang==='ar')?'English':'العربية';
+  ov.classList.add('show');
+}
+document.addEventListener('click', function(e){
+  const t=e.target.closest ? e.target.closest('.bk-ticketbtn') : null;
+  if(t){ e.stopPropagation(); v18OpenTicket(parseInt(t.getAttribute('data-tk'),10),'en'); }
+});
 
 document.getElementById('langToggleBtn').addEventListener('click', ()=>{
   lang = (lang==='ar') ? 'en' : 'ar';
