@@ -1,4 +1,4 @@
-<!-- DASHBOARD_BUILD: 16 -->
+<!-- DASHBOARD_BUILD: 17 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -201,11 +201,51 @@ button:hover{opacity:0.9;}
 }
 .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;}
 .notice{font-size:12px;color:var(--ink-soft);margin-top:6px;}
+/* ===================== v17 additions (accounts panel + quick add + ledger + bulk pickup) ===================== */
+#v17ModeBar{margin:0 0 14px;border-radius:10px;padding:10px 14px;font-size:12.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);line-height:1.6;}
+#v17ModeBar.live{background:var(--danger-100);border-color:var(--danger);}
+#v17ModeBar .v17-chip{font-weight:800;font-family:'Cairo',sans-serif;font-size:13px;}
+#v17ModeBar button{font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:inherit;font-weight:700;}
+#pickupHintRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;}
+.account-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin-bottom:14px;}
+.account-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px;}
+.account-card h4{margin:0 0 2px;font-family:'Cairo',sans-serif;font-size:15px;display:flex;align-items:center;gap:6px;}
+.account-card .acc-net{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;margin:6px 0 8px;}
+.account-card .acc-line{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink-soft);padding:4px 0;border-top:1px dashed var(--line);}
+.account-card .acc-line b{font-family:'IBM Plex Mono',monospace;color:var(--ink);font-weight:600;}
+.account-card.transfer{border-right:4px solid var(--navy);}
+.account-card.horse{border-right:4px solid var(--clay);}
+.account-card.camel{border-right:4px solid var(--camel);}
+.account-card.shared{border-right:4px solid var(--teal);}
+.acc-note{font-size:11.5px;color:var(--ink-soft);margin:8px 0 0;line-height:1.7;}
+.ledger-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px;}
+.ledger-tabs .lt{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:12.5px;font-weight:700;}
+.ledger-tabs .lt.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.ledger-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.ledger-table th,.ledger-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;}
+.ledger-table th{background:var(--surface-2);font-weight:700;}
+.ledger-table td.num{font-family:'IBM Plex Mono',monospace;white-space:nowrap;}
+.ledger-table tr.total td{font-weight:800;background:var(--surface-2);}
+.qa-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;margin-bottom:6px;}
+.qa-row label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink-soft);}
+.qa-row input,.qa-row select{padding:7px 9px;border-radius:8px;border:1px solid var(--line);font-family:inherit;font-size:13px;background:var(--surface);color:var(--ink);}
+.qa-row button{font-size:13px;padding:9px 16px;border-radius:8px;border:none;background:var(--navy);color:#fff;font-weight:700;cursor:pointer;font-family:inherit;}
+.bp-table{width:100%;border-collapse:collapse;font-size:12px;}
+.bp-table th,.bp-table td{border-bottom:1px solid var(--line);padding:6px;text-align:right;}
+.bp-badge{font-size:11px;padding:2px 7px;border-radius:999px;font-weight:700;white-space:nowrap;}
+.bp-ok{background:var(--success-100);color:var(--success);}
+.bp-skip{background:var(--sand);color:var(--navy);}
+.bp-bad{background:var(--danger-100);color:var(--danger);}
+#v17Toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:600;z-index:10000;box-shadow:0 4px 18px rgba(0,0,0,.28);max-width:90vw;text-align:center;}
+#versionBadge{background:var(--clay-100)!important;color:var(--clay)!important;border-color:var(--clay)!important;}
+
 </style>
 </head>
 <body>
 <div class="horse-watermark"></div>
 <div class="wrap">
+<div id="v17ModeBar"></div>
+
   <div class="header">
     <div>
       <div class="header-title-row">
@@ -214,7 +254,7 @@ button:hover{opacity:0.9;}
           <circle cx="97" cy="47" r="3" fill="var(--surface)"/>
         </svg>
         <h1>لوحة تشغيل رحلات الخيول</h1>
-        <span id="versionBadge" style="background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;font-family:'IBM Plex Mono',monospace;">v16</span>
+        <span id="versionBadge" style="background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;font-family:'IBM Plex Mono',monospace;">v17 تجريبي</span>
       </div>
       <p>حجوزات الحصان بالصحراء والسباحة مع الخيل في البحر الأحمر</p>
     </div>
@@ -250,12 +290,16 @@ button:hover{opacity:0.9;}
       <button class="secondary" id="pasteEmailBtn">📧 إضافة/تحديث حجز من الإيميل</button>
       <input type="file" id="bookingsTextFileInput" accept=".txt">
       <button class="secondary" id="uploadBookingsTextBtn">📄 رفع ملف حجوزات (نص إيميلات)</button>
+      <button class="secondary" id="batchPasteBtn">📥 لصق إيميلات دفعة واحدة</button>
+      <button class="secondary" id="bulkPickupBtn">⏱ إدخال البيك اب بالجملة</button>
       <button class="secondary" id="gmailSettingsBtn">🔗 ربط Gmail (لسحب الفنادق)</button>
+      <button class="secondary" id="gmailSyncBtn">🔄 سحب حجوزات Gmail</button>
     </div>
 
     <div class="search-row" style="display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap;">
       <input type="text" id="bookingSearchInput" placeholder="🔍 ابحث باسم العميل أو رقم الحجز (في كل الحجوزات، أي يوم)" style="flex:1;min-width:240px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;">
     </div>
+    <div id="pickupHintRow"></div>
     <div class="bulk-actions-row" id="bulkActionsRow" style="display:none;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;">
       <span id="bulkSelectedCount" style="font-weight:600;font-size:13px;"></span>
       <button class="secondary" id="selectAllVisibleBtn" style="font-size:12px;padding:6px 10px;">تحديد كل الظاهر</button>
@@ -290,10 +334,43 @@ button:hover{opacity:0.9;}
         <input type="number" id="rateInputGBP" min="0" step="0.01" value="1" style="width:90px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-family:'IBM Plex Mono',monospace;">
       </span>
     </div>
+        <div class="section-title" style="margin-top:20px;">حسابات الشهر: الترانسفير / الخيل / الجمال</div>
+    <p class="notice">تلات حسابات جانب بعض، كل واحد بالمعادلة بتاعته: <b>قبل الخصم − الخصومات والتحصيلات = الصافي</b>. الأرقام هنا هي نفس أرقام الكروت اللي تحت بالظبط، بس متجمعة في حساب واحد بدل ما تلمّها بنفسك من ١٥ كارت. الحساب اللي بتختاره بيفتح كشف حركة كامل تحته.</p>
+    <div id="accountsPanel"></div>
+
     <div class="stats" id="monthlyStats"></div>
     <div class="section-title">تفصيل المصاريف حسب النوع (كل نوع في مربع لوحده)</div>
     <p class="notice">تكلفة "تشغيل يومي" بتتحسب تلقائيًا حسب اسم الأوبشن نفسه × عدد الأفراد. من أول أغسطس 2026: 2-Hour Horseback Riding Tour with Swimming = 400 جنيه للفرد — Special Offer: 2-Hour Horse Ride &amp; Free Photos (No Swim) = 700 جنيه للفرد — 2-Hour Desert Horse Riding Experience (without transfer) = 400 جنيه للفرد — 3-Hour Desert &amp; Sea Horse Riding with Swimming = 600 جنيه للفرد — 2-Hour Red Sea Swimming with Horses (مع/من غير Transfers) = 400 جنيه للفرد — 3-Hour Exclusive Family Package - Desert &amp; Swimming = 800 جنيه للفرد. الحجوزات قبل أول أغسطس 2026 لسه بتتحسب بالنظام القديم بالساعة (سباحة: 400/500/600 جنيه للفرد لساعة/ساعتين/3 ساعات — صحراء: 350/450/550 جنيه للفرد). ده بيتضاف على أي مصروف تشغيل يومي بتضيفه يدويًا. الحساب بياخد بس الحجوزات لحد النهاردة (مش حجوزات لسه هتيجي)، وبيتحدث تلقائي كل ما يدخل يوم جديد.</p>
     <div class="stats" id="categoryCards"></div>
+
+    <div class="section-title" style="margin-top:20px;">كشف حساب (حركة الحركة بالترتيب مع الرصيد)</div>
+    <p class="notice">اختار الحساب، وهتلاقي كل حركاته من أول الشهر بالترتيب الزمني مع رصيد جاري بعد كل حركة. صفوف "تلقائي" بتتحسب من الحجوزات لحد النهاردة بس (زي كارت تشغيل يومي). تقدر تصدّر الكشف إكسيل.</p>
+    <div class="ledger-tabs" id="ledgerTabs"></div>
+    <div id="ledgerBody"></div>
+
+    <div class="section-title" style="margin-top:20px;">إضافة سريعة (من غير نوافذ)</div>
+    <p class="notice">سطر واحد بيضيف أي نوع حركة: مصروف نقل أو تشغيل، تحصيل ترانسفير، تحصيل ذاتي، أو خصم (سواق / تشغيل خيل / موظف). نفس البنود اللي بتتضاف من النوافذ بالظبط، وبتدخل في نفس الحسابات.</p>
+    <div class="qa-row">
+      <label>التاريخ<input type="date" id="qa_date"></label>
+      <label>نوع الحركة<select id="qa_kind">
+        <option value="exp:نقل ومواصلات">مصروف نقل (حساب الترانسفير)</option>
+        <option value="exp:تشغيل يومي">مصروف تشغيل (حساب الخيل)</option>
+        <option value="exp:تشغيل الجمال">مصروف تشغيل الجمال (حساب الجمال)</option>
+        <option value="col:offset">تحصيل ترانسفير (خصم من النقل)</option>
+        <option value="col:profit">تحصيل ذاتي (إيراد + خصم تشغيل)</option>
+        <option value="ded:transport">خصم سواق (من النقل)</option>
+        <option value="ded:horseOps">خصم تشغيل الخيل</option>
+        <option value="ded:staff">خصم موظف (من الإيراد)</option>
+        <option value="exp:صيانة">مصروف صيانة</option>
+        <option value="exp:رواتب">مصروف رواتب</option>
+        <option value="exp:أخرى">مصروف أخرى</option>
+      </select></label>
+      <label>البيان<input type="text" id="qa_note" placeholder="مثلاً بنزين عربية النقل"></label>
+      <label>المبلغ<input type="number" id="qa_amount" min="0" step="0.01" placeholder="500"></label>
+      <label>العملة<select id="qa_currency"><option value="EGP">EGP</option><option value="EUR">EUR</option><option value="USD">USD</option><option value="GBP">GBP</option></select></label>
+      <button id="qa_add">➕ إضافة</button>
+      <span id="qa_status" style="font-size:12px;color:var(--success);font-weight:700;"></span>
+    </div>
 
     <div class="section-title">مصاريف الشهر</div>
     <table class="exp-table" id="expenseTable">
@@ -509,6 +586,7 @@ button:hover{opacity:0.9;}
         <select id="e_category">
           <option value="نقل ومواصلات">نقل ومواصلات</option>
           <option value="تشغيل يومي">تشغيل يومي (علف، أدوات)</option>
+          <option value="تشغيل الجمال">تشغيل الجمال (مصروف يدوي)</option>
           <option value="صيانة">صيانة</option>
           <option value="رواتب">رواتب وعمالة</option>
           <option value="أخرى">أخرى</option>
@@ -830,6 +908,75 @@ button:hover{opacity:0.9;}
       <button class="secondary" id="cancelDailyOpsBtn">إلغاء</button>
       <button id="confirmDailyOpsBtn">تصدير</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="bpModalBg">
+  <div class="modal" style="max-width:820px;">
+    <h3>⏱ إدخال البيك اب بالجملة</h3>
+    <p class="notice">سطر لكل حجز، وأي شكل من دول شغال:<br>
+      • <span class="mono">14:30 JAZ Aquaviva</span> — الوقت + اسم الفندق (بيتطبق على كل حجوزات اليوم المختار في الفندق ده)<br>
+      • <span class="mono">GYGVN2WXG7B3 13:45</span> — رقم الحجز + الوقت<br>
+      • <span class="mono">GYGVN2WXG7B3 | 13:45 | JAZ Aquaviva</span> — الشكل اللي بيطلعه زرار "املا حجوزات اليوم"</p>
+    <div class="form-row">
+      <label>اليوم<input type="date" id="bp_date"></label>
+      <label style="display:flex;flex-direction:row;align-items:center;gap:8px;padding-top:18px;"><input type="checkbox" id="bp_overwrite" style="width:17px;height:17px;"> استبدل وقت البيك اب الموجود كمان</label>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <button class="secondary" id="bp_prefill">📋 املا حجوزات اليوم</button>
+      <button class="secondary" id="bp_preview">👁 راجع قبل الحفظ</button>
+      <button id="bp_apply">✅ حفظ البيك اب</button>
+    </div>
+    <textarea id="bp_text" style="width:100%;min-height:160px;padding:10px;border-radius:10px;border:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12.5px;direction:ltr;text-align:left;background:var(--surface);color:var(--ink);"></textarea>
+    <div id="bpResult" style="margin-top:10px;"></div>
+    <div class="modal-actions"><button class="secondary" id="bp_close">إغلاق</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="spModalBg">
+  <div class="modal" style="max-width:440px;">
+    <h3>وقت البيك أب</h3>
+    <p class="notice" id="sp_info"></p>
+    <div class="form-row">
+      <label>الوقت (٢٤ ساعة)<input type="text" id="sp_time" placeholder="14:30"></label>
+    </div>
+    <p class="notice" style="font-size:12px;">سيبها فاضية وامسح لو عايز تشيل وقت البيك أب من الحجز.</p>
+    <div class="modal-actions"><button class="secondary" id="sp_cancel">إلغاء</button><button id="sp_save">حفظ</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="bp2ModalBg">
+  <div class="modal" style="max-width:820px;">
+    <h3>📥 لصق إيميلات حجوزات دفعة واحدة</h3>
+    <p class="notice">الصق كل إيميلات GetYourGuide مرة واحدة، والفاصل بين كل إيميل والتاني سطر فيه <span class="mono">====</span> أو بداية إيميل جديد <span class="mono">Hi Supply Partner</span>. بيتعامل مع كل واحد لوحده: الجديد بيتضاف، والموجود بيتحدّث (فندق/تليفون/تغيير معاد) من غير تكرار.</p>
+    <textarea id="bp2_text" style="width:100%;min-height:200px;padding:10px;border-radius:10px;border:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12px;direction:ltr;text-align:left;background:var(--surface);color:var(--ink);"></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+      <button id="bp2_run">✅ عالج الكل</button>
+      <button class="secondary" id="bp2_close">إغلاق</button>
+    </div>
+    <div id="bp2_result" style="margin-top:10px;font-size:12.5px;line-height:1.9;"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="gmModalBg">
+  <div class="modal" style="max-width:760px;">
+    <h3>🔄 سحب حجوزات Gmail</h3>
+    <p class="notice">بيدور على إيميلات الحجوزات الجديدة وتعديلات الحجوزات في Gmail، ويستوردها لوحده: الجديد بيتضاف، والموجود بيتحدّث (الفندق/التليفون/تغيير المعاد) من غير تكرار. كل إيميل بيتقرا مرة واحدة بس، فلو دُست تاني مش هيعيد نفس الشغل.</p>
+    <div class="form-row">
+      <label>هيدور على إيميلات آخر
+        <select id="gm_days">
+          <option value="1">يوم</option>
+          <option value="3">٣ أيام</option>
+          <option value="7">أسبوع</option>
+        </select>
+      </label>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <button id="gm_run">🔄 اسحب دلوقتي</button>
+      <button class="secondary" id="gm_close">إغلاق</button>
+    </div>
+    <div id="gm_result" style="font-size:12.5px;line-height:1.9;max-height:320px;overflow:auto;"></div>
+    <p class="notice" style="font-size:12px;">محتاج تكون مسجّل دخول جوجل. الصلاحية قراءة بس، والتوكن في متصفحك، وبيخلص بعد حوالي ساعة (هيطلب منك تدوس تسجيل دخول تاني من غير باسورد).</p>
   </div>
 </div>
 
@@ -2575,7 +2722,7 @@ function computeMonthStats(mKey){
 
 async function loadData(){
   try{
-    const raw = localStorage.getItem('horse-ops-data');
+    const raw = localStorage.getItem(DATA_KEY());
     if(raw){
       const parsed = JSON.parse(raw);
       bookings = parsed.bookings || [];
@@ -2606,7 +2753,7 @@ async function loadData(){
 }
 async function saveData(){
   try{
-    localStorage.setItem('horse-ops-data', JSON.stringify({bookings, capacity, expenses, exchangeRates, collections, deductions, zones, hotels, vehicles, stableContactPhone}));
+    localStorage.setItem(DATA_KEY(), JSON.stringify({bookings, capacity, expenses, exchangeRates, collections, deductions, zones, hotels, vehicles, stableContactPhone}));
   }catch(e){
     console.error('فشل الحفظ', e);
     alert(t('حصلت مشكلة في حفظ البيانات على جهازك. جرب تعمل تصدير نسخة احتياطية دلوقتي عشان متفقدش شغلك.'));
@@ -4575,6 +4722,7 @@ function renderBookingsView(){
             <button class="ghost ${isCancelled?'active-status':''}" data-status="cancelled" data-idx="${idx}" style="font-size:11px;padding:4px 8px;">${isCancelled?'إلغاء التحديد':'كنسيل'}</button>
             <button class="ghost ${isNoShow?'active-status':''}" data-status="no_show" data-idx="${idx}" style="font-size:11px;padding:4px 8px;">${isNoShow?'إلغاء التحديد':'نو شو'}</button>
             <button class="ghost" data-editdate="${idx}">تعديل الحجز</button>
+            <button class="ghost" data-pickup="${idx}">⏱ وقت البيك أب</button>
             ${b.phone ? `<a class="ghost" style="text-decoration:none;display:inline-block;" href="${buildWhatsAppLink(b)}" target="_blank" rel="noopener">📱 ابعت تذكير واتساب</a>` : ''}
             ${b.email ? `<a class="ghost" style="text-decoration:none;display:inline-block;" href="${buildPickupReminderEmailLink(b)}" target="_blank" rel="noopener">📧 تذكير بالإيميل</a>` : ''}
             ${(b.phone && getReviewLink(b)) ? `<a class="ghost" style="text-decoration:none;display:inline-block;" href="${buildReviewWhatsAppLink(b)}" target="_blank" rel="noopener">⭐ اطلب ريفيو</a>` : ''}
@@ -4879,7 +5027,7 @@ function renderMonthlyView(){
   `;
 
   const catCards = document.getElementById('categoryCards');
-  const knownOrder = ['نقل ومواصلات','تشغيل يومي','صيانة','رواتب','أخرى'];
+  const knownOrder = ['نقل ومواصلات','تشغيل يومي','تشغيل الجمال','صيانة','رواتب','أخرى'];
   const existingKeys = Object.keys(categoryTotals);
   const allKeys = [...knownOrder.filter(k=>existingKeys.includes(k)), ...existingKeys.filter(k=>!knownOrder.includes(k))];
   if(!monthExpenses.length){
@@ -4914,7 +5062,7 @@ function renderMonthlyView(){
         <td><span class="exp-cat">${escapeHtml(e.category)}</span></td>
         <td>${escapeHtml(e.note)||'—'}</td>
         <td class="mono">${fmtMoney(e.amount,e.currency)}</td>
-        <td style="white-space:nowrap;"><button class="ghost" data-editexp="${idx}">${t('تعديل')}</button> <button class="ghost" data-delexp="${idx}">حذف</button></td>
+        <td style="white-space:nowrap;"><button class="ghost" data-editexp="${idx}">${t('تعديل')}</button> <button class="ghost" data-dup="exp:${idx}">تكرار</button> <button class="ghost" data-delexp="${idx}">حذف</button></td>
       </tr>`;
   }).join('');
   tbody.querySelectorAll('[data-editexp]').forEach(btn=>{
@@ -4947,7 +5095,7 @@ function renderMonthlyView(){
           <td>${typeLbl}</td>
           <td>${escapeHtml(c.note)||'—'}${autoLbl}</td>
           <td class="mono">${fmtMoney(c.amount,c.currency)}</td>
-          <td style="white-space:nowrap;"><button class="ghost" data-editcol="${idx}">${t('تعديل')}</button> <button class="ghost" data-delcol="${idx}">حذف</button></td>
+          <td style="white-space:nowrap;"><button class="ghost" data-editcol="${idx}">${t('تعديل')}</button> <button class="ghost" data-dup="col:${idx}">تكرار</button> <button class="ghost" data-delcol="${idx}">حذف</button></td>
         </tr>`;
     }).join('');
     colBody.querySelectorAll('[data-editcol]').forEach(btn=>{
@@ -4982,7 +5130,7 @@ function renderMonthlyView(){
           <td>${srcLbl}</td>
           <td>${escapeHtml(d.note)||'—'}</td>
           <td class="mono">${fmtMoney(d.amount,d.currency)}</td>
-          <td style="white-space:nowrap;"><button class="ghost" data-editdeduction="${idx}">${t('تعديل')}</button> <button class="ghost" data-deldeduction="${idx}">حذف</button></td>
+          <td style="white-space:nowrap;"><button class="ghost" data-editdeduction="${idx}">${t('تعديل')}</button> <button class="ghost" data-dup="ded:${idx}">تكرار</button> <button class="ghost" data-deldeduction="${idx}">حذف</button></td>
         </tr>`;
     }).join('');
     dedBody.querySelectorAll('[data-editdeduction]').forEach(btn=>{
@@ -5186,6 +5334,560 @@ function render(){
   translateWholePage();
 }
 
+/* ===================== v17: حسابات الشهر (ترانسفير/خيل/جمال) + إضافة سريعة + كشف حساب + إدخال البيك اب بالجملة ===================== */
+const V17_LIVE_KEY = 'horse-ops-data';
+const V17_TEST_KEY = 'horse-ops-data-v17';
+const V17_MODE_KEY = 'horse-ops-v17-mode';
+function V17_MODE(){ return localStorage.getItem(V17_MODE_KEY)==='live' ? 'live' : 'test'; }
+function DATA_KEY(){ return V17_MODE()==='live' ? V17_LIVE_KEY : V17_TEST_KEY; }
+
+function v17Toast(msg){
+  const old=document.getElementById('v17Toast'); if(old) old.remove();
+  const d=document.createElement('div'); d.id='v17Toast'; d.textContent=msg;
+  document.body.appendChild(d);
+  setTimeout(()=>{ if(d.parentNode) d.remove(); }, 4500);
+}
+function v17ReadKey(k){ try{ const raw=localStorage.getItem(k); return raw ? JSON.parse(raw) : null; }catch(e){ return null; } }
+function v17SummaryOf(obj){
+  if(!obj) return null;
+  const sum=(arr,f)=> (arr||[]).reduce((s,x)=> s + (parseFloat(f(x))||0), 0);
+  return {
+    bookings:(obj.bookings||[]).length, expenses:(obj.expenses||[]).length,
+    collections:(obj.collections||[]).length, deductions:(obj.deductions||[]).length,
+    hotels:(obj.hotels||[]).length,
+    netBookings: sum(obj.bookings, b=>b.priceNet), sumExpenses: sum(obj.expenses, e=>e.amount),
+    sumCollections: sum(obj.collections, c=>c.amount), sumDeductions: sum(obj.deductions, d=>d.amount)
+  };
+}
+function v17HealthCheck(){
+  const live=v17SummaryOf(v17ReadKey(V17_LIVE_KEY));
+  const test=v17SummaryOf(v17ReadKey(V17_TEST_KEY));
+  const line=(label,o)=> o
+    ? label+':\n  حجوزات '+o.bookings+' · مصاريف '+o.expenses+' · تحصيل '+o.collections+' · خصومات '+o.deductions+' · فنادق '+o.hotels
+      +'\n  مجموع خام: صافي حجوزات '+o.netBookings.toFixed(2)+' · مصاريف '+o.sumExpenses.toFixed(2)+' · تحصيل '+o.sumCollections.toFixed(2)+' · خصومات '+o.sumDeductions.toFixed(2)
+    : label+': مفيش بيانات محفوظة في المتصفح ده';
+  alert('فحص مساحات التخزين:\n\n'+line('الأصلي (horse-ops-data)',live)+'\n\n'+line('التجريبي (horse-ops-data-v17)',test)
+    +'\n\nالوضع الحالي: '+(V17_MODE()==='live'?'شغالة على البيانات الحقيقية':'وضع تجربة (منفصل)')
+    +'\n\nالأرقام دي مجموع خام من غير تحويل عملات، للفحص السريع بس.');
+}
+function v17RenderModeBar(){
+  const host=document.getElementById('v17ModeBar'); if(!host) return;
+  const mode=V17_MODE();
+  host.className = (mode==='live') ? 'live' : '';
+  if(mode==='live'){
+    host.innerHTML = '<span class="v17-chip">⚠️ شغالة على بياناتك الحقيقية</span>'
+      + '<span>النسخة دي بتقرا وتكتب في نفس مساحة الداشبورد الأصلي. أي تعديل هنا هيظهر هناك والعكس.</span>'
+      + '<button id="v17BackToTestBtn">↩ ارجع لوضع التجربة</button>'
+      + '<button id="v17HealthBtn">🔍 فحص سلامة البيانات</button>';
+  } else {
+    host.innerHTML = '<span class="v17-chip">🧪 نسخة تجريبية v17</span>'
+      + '<span>البيانات بتتحفظ في مساحة منفصلة — الداشبورد الأصلي وبياناته مش هيتلمسوا.</span>'
+      + '<button id="v17CopyBtn">📥 انسخ بياناتي الحالية للتجربة</button>'
+      + '<button id="v17LiveBtn">⚠️ شغّل على بياناتي الحقيقية</button>'
+      + '<button id="v17HealthBtn">🔍 فحص سلامة البيانات</button>';
+  }
+  const hb=document.getElementById('v17HealthBtn'); if(hb) hb.onclick=v17HealthCheck;
+  const cb=document.getElementById('v17CopyBtn'); if(cb) cb.onclick=v17CopyLiveToTest;
+  const lb=document.getElementById('v17LiveBtn'); if(lb) lb.onclick=()=>v17SetMode('live');
+  const tb=document.getElementById('v17BackToTestBtn'); if(tb) tb.onclick=()=>v17SetMode('test');
+}
+function v17SetMode(mode){
+  if(mode==='live'){
+    if(!confirm('هتشغل النسخة دي على نفس بياناتك الحقيقية. أي إضافة أو تعديل هنا هيتحفظ هناك فورًا. متأكد؟')) return;
+    localStorage.setItem(V17_MODE_KEY,'live');
+  } else { localStorage.setItem(V17_MODE_KEY,'test'); }
+  location.reload();
+}
+function v17CopyLiveToTest(){
+  const live=v17ReadKey(V17_LIVE_KEY);
+  if(!live){ alert('مفيش بيانات محفوظة في مساحة الداشبورد الأصلي على المتصفح ده.'); return; }
+  const s=v17SummaryOf(live);
+  const desc='حجوزات '+s.bookings+' · مصاريف '+s.expenses+' · تحصيل '+s.collections+' · خصومات '+s.deductions+' · فنادق '+s.hotels;
+  if(localStorage.getItem(V17_TEST_KEY) && !confirm('فيه بيانات تجريبية موجودة وهتستبدلها بنسخة من بياناتك الحقيقية.\n\n'+desc+'\n\nأكمل؟')) return;
+  localStorage.setItem(V17_TEST_KEY, JSON.stringify(live));
+  alert('اتنسخت نسخة من بياناتك للتجربة:\n'+desc+'\n\nالبيانات الأصلية زي ما هي.');
+  location.reload();
+}
+
+/* ---------- حسابات الشهر: ترانسفير / خيل / جمال ---------- */
+const V17_CAMEL_CAT = 'تشغيل الجمال';
+function v17RenderAccountsPanel(){
+  const host=document.getElementById('accountsPanel'); if(!host) return;
+  if(typeof computeMonthStats!=='function' || !currentMonth) return;
+  const s=computeMonthStats(currentMonth);
+  const expCur=s.expCur, m=fmtMoney;
+  const horseManual=s.dailyOpsManual;
+  const horseAuto=s.autoOpsCostTotal;
+  const horseDed=s.horseOpsDeductionsTotal;
+  const selfCollected=s.profitCollectionsTotal;
+  const horseNet=horseManual + horseAuto - horseDed - selfCollected;
+  const camelAuto=s.autoCamelOpsCostTotal;
+  const camelManual=s.categoryTotals[V17_CAMEL_CAT] || 0;
+  const camelManualCount=s.monthExpenses.filter(e=>e.category===V17_CAMEL_CAT).length;
+  const camelNet=camelAuto + camelManual;
+  const transferNet=s.categoryTotals[s.transportKey] || 0;
+  const opsCardNet=s.categoryTotals[s.dailyOpsKey] || 0;
+  const horseBookings=s.monthBookings.filter(b=>b.type!=='camel' && b.status!=='cancelled');
+  const camelBookings=s.monthBookings.filter(b=>b.type==='camel' && b.status!=='cancelled');
+  const transferBookings=s.monthBookings.filter(b=> b.status!=='cancelled' && (b.hotelName||'').trim() && !isWithoutTransfer(b.option));
+  const transferMoves=s.monthExpenses.filter(e=>e.category===s.transportKey).length
+    + s.monthCollections.filter(c=>(c.type||'offset')!=='profit').length
+    + s.monthDeductions.filter(d=>(d.source||'transport')==='transport').length;
+  const horseMoves=s.monthExpenses.filter(e=>e.category===s.dailyOpsKey).length
+    + s.monthCollections.filter(c=>c.type==='profit').length
+    + s.monthDeductions.filter(d=>d.source==='horseOps').length;
+  const camelPax=camelBookings.reduce((x,b)=>x+(b.participants||0),0);
+  const sumAccounts=horseNet+camelNet;
+  const sumCards=opsCardNet+camelManual;
+  host.innerHTML = '<div class="account-grid">'
+   + '<div class="account-card transfer"><h4>🚐 حساب الترانسفير</h4>'
+     + '<div class="acc-net">'+m(transferNet, expCur)+'</div>'
+     + '<div class="acc-line"><span>مصاريف النقل قبل الخصم</span><b>'+m(s.transportBefore, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>تحصيل ترانسفير (خصم من النقل)</span><b>− '+m(s.collectionsTotal, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>خصومات سواقين</span><b>− '+m(s.transportDeductionsTotal, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>حركات مسجلة</span><b>'+transferMoves+'</b></div>'
+     + '<div class="acc-line"><span>حجوزات بترانسفير الشهر ده</span><b>'+transferBookings.length+'</b></div>'
+     + '<p class="acc-note">الصافي = اللي اتصرف على النقل بعد خصم اللي حصّلته وخصومات السواقين. نفس رقم كارت "نقل ومواصلات" تحت.</p></div>'
+   + '<div class="account-card horse"><h4>🐎 حساب الخيل</h4>'
+     + '<div class="acc-net">'+m(horseNet, expCur)+'</div>'
+     + '<div class="acc-line"><span>تشغيل يدوي مسجل</span><b>'+m(horseManual, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>تشغيل تلقائي من حجوزات الخيل</span><b>'+m(horseAuto, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>خصومات تشغيل الخيل</span><b>− '+m(horseDed, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>تحصيل ذاتي حصلته بنفسك (إيراد)</span><b>− '+m(selfCollected, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>حركات مسجلة</span><b>'+horseMoves+'</b></div>'
+     + '<div class="acc-line"><span>حجوزات خيل الشهر ده</span><b>'+horseBookings.length+'</b></div>'
+     + '<p class="acc-note">التحصيل الذاتي وخصومات تشغيل الخيل بيتخصموا هنا، لأن النظام بيخصمهم من وعاء تشغيل الخيل والجمال مع بعض. تكلفة تشغيل الجمال التلقائية محسوبة في كارت الجمال، فمجموع الكارتين = كارت "تشغيل يومي" + مصاريف الجمال اليدوية (شوف كارت المطابقة).</p></div>'
+   + '<div class="account-card camel"><h4>🐪 حساب الجمال</h4>'
+     + '<div class="acc-net">'+m(camelNet, expCur)+'</div>'
+     + '<div class="acc-line"><span>تشغيل تلقائي من حجوزات الجمال</span><b>'+m(camelAuto, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>مصروف يدوي مسجل (فئة تشغيل الجمال)</span><b>'+m(camelManual, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>حركات مصاريف الجمال اليدوية</span><b>'+camelManualCount+'</b></div>'
+     + '<div class="acc-line"><span>حجوزات جمال الشهر ده</span><b>'+camelBookings.length+'</b></div>'
+     + '<div class="acc-line"><span>مشاركين الجمال</span><b>'+camelPax+'</b></div>'
+     + '<p class="acc-note">التلقائي بيتحسب من الحجوزات لحد النهاردة، واليدوي بتضيفه من "إضافة مصروف" (فئة تشغيل الجمال) أو من الإضافة السريعة. المصروف اليدوي فئة مستقلة في المصاريف، مش بيتخصم منه تحصيل ولا خصومات.</p></div>'
+   + '<div class="account-card shared"><h4>🧮 مطابقة مع كروت المصاريف</h4>'
+     + '<div class="acc-net">'+m(sumAccounts, expCur)+'</div>'
+     + '<div class="acc-line"><span>كارت "تشغيل يومي" (خيل + جمال تلقائي بعد الخصومات)</span><b>'+m(opsCardNet, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>كارت "تشغيل الجمال" اليدوي</span><b>'+m(camelManual, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>مجموع الكارتين</span><b>'+m(sumCards, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>مجموع حساب الخيل + حساب الجمال</span><b>'+m(sumAccounts, expCur)+'</b></div>'
+     + '<div class="acc-line"><span>الحالة</span><b>'+(Math.abs(sumCards-sumAccounts)<0.01 ? 'مطابق ✅' : 'فرق '+(sumAccounts-sumCards).toFixed(2))+'</b></div>'
+     + '<p class="acc-note">الكارت ده مش حساب جديد، ده مطابقة بس: بيوريك إن مجموع كارت الخيل + كارت الجمال = نفس أرقام كروت المصاريف تحت، من غير أي فرق.</p></div>'
+   + '</div>';
+}
+
+/* ---------- كشف الحساب ---------- */
+let v17LedgerAcc='transfer';
+function v17LedgerTabsHTML(){
+  const tabs=[['transfer','🚐 الترانسفير'],['horse','🐎 الخيل'],['camel','🐪 الجمال'],['other','مصاريف تانية'],['all','الكل']];
+  return tabs.map(x=>'<div class="lt '+(v17LedgerAcc===x[0]?'active':'')+'" data-lt="'+x[0]+'">'+x[1]+'</div>').join('');
+}
+function v17LedgerData(){
+  const s=computeMonthStats(currentMonth);
+  const expCur=s.expCur;
+  const toExp=(amount,cur)=> (cur||expCur)===expCur ? (amount||0) : (amount||0)*getRateFor(cur);
+  const rows=[];
+  s.monthExpenses.forEach(e=>{
+    const g = e.category===s.transportKey ? 'transfer' : (e.category===s.dailyOpsKey ? 'horse' : (e.category===V17_CAMEL_CAT ? 'camel' : 'other'));
+    rows.push({date:e.date, g:g, kind:'مصروف', label:(e.note? e.note+' — ':'')+e.category, debit:toExp(e.amount,e.currency), credit:0});
+  });
+  s.monthCollections.forEach(c=>{
+    const isProfit=(c.type==='profit');
+    rows.push({date:c.date, g:(isProfit?'horse':'transfer'), kind:(isProfit?'تحصيل ذاتي (إيراد)':'تحصيل ترانسفير'), label:c.note||'', debit:0, credit:toExp(c.amount,c.currency)});
+  });
+  s.monthDeductions.forEach(d=>{
+    const src=(d.source||'transport');
+    const g = src==='horseOps' ? 'horse' : (src==='staff' ? 'other' : 'transfer');
+    const pre = src==='staff' ? 'خصم موظف (من الإيراد) — ' : src==='horseOps' ? 'خصم تشغيل الخيل — ' : 'خصم سواق — ';
+    rows.push({date:d.date, g:g, kind:'خصم', label:pre+(d.note||''), debit:0, credit:toExp(d.amount,d.currency)});
+  });
+  if(s.autoOpsCostTotal>0) rows.push({date:todayStr(), g:'horse', kind:'تلقائي', label:'تكلفة تشغيل الخيل من الحجوزات (لحد النهاردة)', debit:s.autoOpsCostTotal, credit:0, auto:true});
+  if(s.autoCamelOpsCostTotal>0) rows.push({date:todayStr(), g:'camel', kind:'تلقائي', label:'تكلفة تشغيل الجمال من الحجوزات (لحد النهاردة)', debit:s.autoCamelOpsCostTotal, credit:0, auto:true});
+  const filtered=rows.filter(r=> v17LedgerAcc==='all' ? true : r.g===v17LedgerAcc)
+    .sort((a,b)=> a.date===b.date ? 0 : (a.date<b.date?-1:1));
+  let bal=0;
+  filtered.forEach(r=>{ bal += (r.debit||0) - (r.credit||0); r.balance=bal; });
+  const totalDebit=filtered.reduce((x,r)=>x+(r.debit||0),0);
+  const totalCredit=filtered.reduce((x,r)=>x+(r.credit||0),0);
+  return {s:s, expCur:expCur, rows:filtered, totalDebit:totalDebit, totalCredit:totalCredit, net:totalDebit-totalCredit};
+}
+function v17RenderLedger(){
+  const host=document.getElementById('ledgerBody'); if(!host) return;
+  const tabs=document.getElementById('ledgerTabs'); if(tabs) tabs.innerHTML=v17LedgerTabsHTML();
+  if(typeof computeMonthStats!=='function' || !currentMonth) return;
+  const d=v17LedgerData(), m=fmtMoney;
+  const groupLbl={transfer:'الترانسفير',horse:'الخيل',camel:'الجمال',other:'مصاريف تانية'};
+  if(!d.rows.length){ host.innerHTML='<div class="empty">مفيش حركات مسجلة في الحساب ده الشهر ده.</div>'; return; }
+  const cols = v17LedgerAcc==='all' ? 7 : 6;
+  host.innerHTML = '<table class="ledger-table"><thead><tr><th>التاريخ</th>'
+    + (v17LedgerAcc==='all'?'<th>الحساب</th>':'')
+    + '<th>النوع</th><th>البيان</th><th>مدين (مصروف)</th><th>دائن (مخصوم)</th><th>الرصيد</th></tr></thead><tbody>'
+    + d.rows.map(r=>'<tr><td class="num">'+r.date+'</td>'
+        + (v17LedgerAcc==='all'?'<td>'+(groupLbl[r.g]||r.g)+'</td>':'')
+        + '<td>'+escapeHtml(r.kind)+(r.auto?' 🔁':'')+'</td>'
+        + '<td>'+(escapeHtml(r.label)||'—')+'</td>'
+        + '<td class="num">'+(r.debit? m(r.debit,d.expCur):'—')+'</td>'
+        + '<td class="num">'+(r.credit? '− '+m(r.credit,d.expCur):'—')+'</td>'
+        + '<td class="num">'+m(r.balance,d.expCur)+'</td></tr>').join('')
+    + '<tr class="total"><td colspan="'+(cols-3)+'">الإجمالي</td><td class="num">'+m(d.totalDebit,d.expCur)+'</td>'
+    + '<td class="num">− '+m(d.totalCredit,d.expCur)+'</td><td class="num">'+m(d.net,d.expCur)+'</td></tr>'
+    + '</tbody></table>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;">'
+    + '<button class="secondary" id="ledgerExportBtn">⬇️ تصدير الكشف إكسيل</button>'
+    + '<span style="font-size:12px;color:var(--ink-soft);">الصافي = المدين ناقص الدائن. لحساب الترانسفير أو الخيل المفروض يطابق كارت الحساب فوق.</span></div>';
+  const ex=document.getElementById('ledgerExportBtn'); if(ex) ex.onclick=v17ExportLedger;
+}
+function v17ExportLedger(){
+  if(typeof XLSX==='undefined'){ alert('مكتبة الإكسيل مش متحملة (محتاج نت أول مرة). جرّب تحديث الصفحة.'); return; }
+  try{
+    const d=v17LedgerData();
+    const groupLbl={transfer:'الترانسفير',horse:'الخيل',camel:'الجمال',other:'مصاريف تانية'};
+    const aoa=[['التاريخ','الحساب','النوع','البيان','مدين','دائن','الرصيد']];
+    d.rows.forEach(r=>aoa.push([r.date, groupLbl[r.g]||r.g, r.kind, r.label||'', r.debit||0, r.credit||0, r.balance]));
+    aoa.push(['','','','الإجمالي', d.totalDebit, d.totalCredit, d.net]);
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'كشف حساب');
+    const name=v17LedgerAcc+'-'+currentMonth;
+    XLSX.writeFile(wb, 'ledger-'+name+'.xlsx');
+    v17Toast('اتصدّر كشف الحساب: ledger-'+name+'.xlsx');
+  }catch(e){ console.error(e); alert('حصل خطأ في تصدير الكشف: '+e.message); }
+}
+
+/* ---------- إضافة سريعة + تكرار ---------- */
+function v17QuickAdd(){
+  const dateEl=document.getElementById('qa_date');
+  const date=(dateEl && dateEl.value) ? dateEl.value : todayStr();
+  const kind=document.getElementById('qa_kind').value;
+  const note=(document.getElementById('qa_note').value||'').trim();
+  const amount=parseFloat(document.getElementById('qa_amount').value);
+  const currency=document.getElementById('qa_currency').value || 'EGP';
+  if(!(amount>0)){ alert('اكتب مبلغ أكبر من صفر الأول.'); return; }
+  const sep=kind.indexOf(':');
+  const group=kind.slice(0,sep), value=kind.slice(sep+1);
+  if(group==='exp'){ expenses.push({date:date, category:value, note:note, amount:amount, currency:currency}); }
+  else if(group==='col'){ collections.push({date:date, note:note, amount:amount, currency:currency, type:value}); }
+  else if(group==='ded'){ deductions.push({date:date, note:note, amount:amount, currency:currency, source:value}); }
+  else { alert('نوع حركة مش معروف.'); return; }
+  saveData().then(()=>{
+    document.getElementById('qa_note').value='';
+    document.getElementById('qa_amount').value='';
+    render();
+    v17Toast('اتضاف: '+fmtMoney(amount,currency)+' بتاريخ '+date);
+  });
+}
+function v17Duplicate(key){
+  const parts=String(key||'').split(':');
+  const kind=parts[0], idx=parseInt(parts[1],10);
+  const today=todayStr();
+  if(kind==='exp' && expenses[idx]){
+    const e=expenses[idx];
+    expenses.push({date:today, category:e.category, note:e.note, amount:e.amount, currency:e.currency});
+    saveData().then(()=>{ render(); v17Toast('اتكرر المصروف على النهاردة — عدّل التاريخ من الجدول لو مش النهاردة.'); });
+  } else if(kind==='col' && collections[idx]){
+    const c=collections[idx];
+    collections.push({date:today, note:c.note, amount:c.amount, currency:c.currency, type:c.type||'offset'});
+    saveData().then(()=>{ render(); v17Toast('اتكرر التحصيل على النهاردة.'); });
+  } else if(kind==='ded' && deductions[idx]){
+    const d=deductions[idx];
+    deductions.push({date:today, note:d.note, amount:d.amount, currency:d.currency, source:d.source||'transport'});
+    saveData().then(()=>{ render(); v17Toast('اتكرر الخصم على النهاردة.'); });
+  }
+}
+
+/* ---------- إدخال البيك اب بالجملة ---------- */
+function v17PrefillFor(dateStr){
+  return bookings.filter(b=> b.date===dateStr && b.status!=='cancelled' && !isWithoutTransfer(b.option))
+    .slice().sort((a,b)=> pickupSortKey(a).localeCompare(pickupSortKey(b)))
+    .map(b=> (b.reference||'(بدون رقم)')+' | '+(b.pickupTime||'')+' | '+(b.hotelName||'')+' | '+(b.customerName||''))
+    .join('\n');
+}
+function v17ParseTimeIn(line){
+  const m=line.match(/(?:^|[^\d])(\d{1,2})[:.](\d{2})\s*(am|pm)?/i);
+  if(!m) return null;
+  let h=parseInt(m[1],10), mi=parseInt(m[2],10);
+  const ap=(m[3]||'').toLowerCase();
+  if(ap==='pm' && h<12) h+=12;
+  if(ap==='am' && h===12) h=0;
+  if(h>23 || mi>59) return null;
+  return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0');
+}
+function v17BulkMatches(dateStr){
+  const pool=bookings.filter(b=> b.date===dateStr && b.status!=='cancelled');
+  const entries=[], problems=[], seen=[];
+  const lines=(document.getElementById('bp_text').value||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  lines.forEach((line,i)=>{
+    const time=v17ParseTimeIn(line);
+    const refM=line.match(/\b(GYG[A-Z0-9]{5,}|BR-\d{5,})\b/i);
+    const ref=refM ? refM[0].toUpperCase() : null;
+    let hotelText=line
+      .replace(/\b(GYG[A-Z0-9]{5,}|BR-\d{5,})\b/ig,' ')
+      .replace(/(?:^|[^\d])\d{1,2}[:.]\d{2}\s*(am|pm)?/ig,' ')
+      .replace(/[|\t]+/g,' ')
+      .replace(/\s{2,}/g,' ')
+      .trim();
+    if(!time){ problems.push({line:line, why:'مفيش وقت في السطر'}); return; }
+    if(ref){
+      const b=pool.find(x=> (x.reference||'').toUpperCase()===ref) || bookings.find(x=> (x.reference||'').toUpperCase()===ref);
+      if(!b){ problems.push({line:line, why:'رقم الحجز '+ref+' مش موجود خالص'}); return; }
+      if(b.date!==dateStr){ problems.push({line:line, why:'رقم '+ref+' تاريخه '+b.date+' مش اليوم المختار'}); return; }
+      if(seen.indexOf(b)!==-1){ problems.push({line:line, why:'رقم '+ref+' متكرر أكتر من مرة'}); return; }
+      seen.push(b);
+      entries.push({b:b, time:time, how:'رقم الحجز', hotelText:hotelText});
+      return;
+    }
+    if(!hotelText){ problems.push({line:line, why:'مفيش فندق ولا رقم حجز في السطر'}); return; }
+    const toks=normalizeHotelTokens(hotelText);
+    const scored=[];
+    pool.forEach(b=>{
+      const bt=normalizeHotelTokens(b.hotelName||'');
+      if(!bt.length) return;
+      const sim=hotelNameSimilarity(toks, bt);
+      const lowB=(b.hotelName||'').toLowerCase(), lowT=hotelText.toLowerCase();
+      const contains=(lowB && (lowB.indexOf(lowT)!==-1 || lowT.indexOf(lowB)!==-1));
+      const score=contains ? Math.max(sim,0.9) : sim;
+      if(score>=0.5) scored.push({b:b, score:score});
+    });
+    if(!scored.length){ problems.push({line:line, why:'مفيش حجز اليوم ده بفندق قريب من "'+hotelText+'"'}); return; }
+    scored.forEach(x=>{
+      if(seen.indexOf(x.b)!==-1) return;
+      seen.push(x.b);
+      entries.push({b:x.b, time:time, how:'الفندق', hotelText:hotelText});
+    });
+  });
+  return {entries:entries, problems:problems};
+}
+function v17RenderBulkPreview(mode){
+  const host=document.getElementById('bpResult'); if(!host) return;
+  const dateStr=document.getElementById('bp_date').value || todayStr();
+  const res=v17BulkMatches(dateStr);
+  const overwrite=document.getElementById('bp_overwrite').checked;
+  if(!res.entries.length && !res.problems.length){ host.innerHTML='<div class="empty">مفيش سطور في النص لسه.</div>'; return; }
+  let willChange=0, willSkip=0;
+  const rows=res.entries.map(e=>{
+    const b=e.b;
+    const hasOld=(b.pickupTime||'').trim();
+    let state;
+    if(hasOld && !overwrite){ state='skip'; willSkip++; } else { state='ok'; willChange++; }
+    return '<tr><td class="num">'+(b.reference||'—')+'</td><td>'+(escapeHtml(b.customerName)||'—')+'</td>'
+      +'<td>'+(escapeHtml(b.hotelName)||'—')+'</td>'
+      +'<td class="num">'+(hasOld? escapeHtml(b.pickupTime):'—')+'</td>'
+      +'<td class="num"><b>'+e.time+'</b></td>'
+      +'<td>'+(state==='ok'?'<span class="bp-badge bp-ok">هيتحفظ</span>':'<span class="bp-badge bp-skip">فيه وقت — مش هيتغير</span>')+'</td></tr>';
+  }).join('');
+  const probRows=res.problems.map(p=>'<tr><td colspan="2" class="mono" style="direction:ltr;text-align:left;">'+escapeHtml(p.line)+'</td><td colspan="4"><span class="bp-badge bp-bad">'+escapeHtml(p.why)+'</span></td></tr>').join('');
+  host.innerHTML='<div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">'
+    + (mode==='apply' ? 'نتيجة الحفظ' : 'مراجعة قبل الحفظ') + ': '
+    + willChange+' هيتحفظ · '+willSkip+' عنده وقت بالفعل · '+res.problems.length+' سطر مش مفهوم</div>'
+    + '<table class="bp-table"><thead><tr><th>رقم الحجز</th><th>العميل</th><th>الفندق</th><th>البيك اب الحالي</th><th>البيك اب الجديد</th><th>الحالة</th></tr></thead><tbody>'
+    + rows + probRows + '</tbody></table>';
+  return {entries:res.entries, problems:res.problems, willChange:willChange, willSkip:willSkip, overwrite:overwrite};
+}
+function v17ApplyBulkPickup(){
+  const dateStr=document.getElementById('bp_date').value || todayStr();
+  const res=v17RenderBulkPreview('apply');
+  if(!res || !res.entries.length){ v17Toast('مفيش حجوزات مطابقة تتحفظ.'); return; }
+  let saved=0;
+  res.entries.forEach(e=>{
+    const b=e.b;
+    const hasOld=(b.pickupTime||'').trim();
+    if(hasOld && !res.overwrite) return;
+    b.pickupTime=e.time;
+    if(!(b.hotelName||'').trim() && e.hotelText && e.hotelText.length<60) b.hotelName=e.hotelText;
+    saved++;
+  });
+  saveData().then(()=>{ render(); v17Toast('اتحفظ وقت البيك اب لـ '+saved+' حجز.'); });
+}
+function v17OpenBulkPickup(dateStr, prefill){
+  const bg=document.getElementById('bpModalBg'); if(!bg) return;
+  document.getElementById('bp_date').value=dateStr || todayStr();
+  const ta=document.getElementById('bp_text');
+  if(typeof prefill==='string') ta.value=prefill;
+  document.getElementById('bp_overwrite').checked=false;
+  document.getElementById('bpResult').innerHTML='';
+  bg.style.display='flex';
+  if(ta.value.trim()) v17RenderBulkPreview('preview');
+}
+/* ---------- وقت بيك اب لحجز واحد ---------- */
+let v17SinglePickupIdx=null;
+function v17OpenSinglePickup(idx){
+  const b=bookings[idx]; if(!b) return;
+  v17SinglePickupIdx=idx;
+  document.getElementById('sp_info').textContent=(b.customerName||'')+' · '+(b.reference||'')+' · '+(b.hotelName||'من غير فندق')+' · '+b.date+' '+b.time;
+  document.getElementById('sp_time').value=b.pickupTime||'';
+  document.getElementById('spModalBg').style.display='flex';
+}
+function v17SaveSinglePickup(){
+  const b=bookings[v17SinglePickupIdx]; if(!b) return;
+  const v=(document.getElementById('sp_time').value||'').trim();
+  if(v && !v17ParseTimeIn(v)){ alert('الوقت مش مفهوم. اكتبه زي 14:30.'); return; }
+  b.pickupTime=v ? v17ParseTimeIn(v) : '';
+  saveData().then(()=>{ render(); document.getElementById('spModalBg').style.display='none'; v17Toast(b.pickupTime? 'وقت البيك اب اتسجل: '+b.pickupTime : 'اتشال وقت البيك اب من الحجز.'); });
+}
+/* ---------- تنبيه البيك اب الناقص في صفحة الحجوزات ---------- */
+function v17PickupHint(){
+  const host=document.getElementById('pickupHintRow'); if(!host) return;
+  const countMissing=(d)=> bookings.filter(b=> b.date===d && b.status!=='cancelled' && !isWithoutTransfer(b.option) && (b.hotelName||'').trim() && !(b.pickupTime||'').trim()).length;
+  const t0=todayStr(), t1=addDays(t0,1);
+  const a=countMissing(t0), c=countMissing(t1);
+  if(!a && !c){
+    host.innerHTML='<span style="font-size:12px;color:var(--success);font-weight:600;">✅ كل حجوزات النهاردة وبكرة ليها وقت بيك اب</span>';
+    return;
+  }
+  host.innerHTML='<span style="font-size:12px;color:var(--clay);font-weight:700;">⏱ ناقص وقت بيك اب: النهاردة '+a+' · بكرة '+c+'</span>'
+    + '<button class="secondary" id="phTodayBtn" style="font-size:12px;padding:5px 10px;">إدخال بيك اب النهاردة</button>'
+    + '<button class="secondary" id="phTomorrowBtn" style="font-size:12px;padding:5px 10px;">إدخال بيك اب بكرة</button>';
+  const b1=document.getElementById('phTodayBtn'); if(b1) b1.onclick=()=>v17OpenBulkPickup(t0, v17PrefillFor(t0));
+  const b2=document.getElementById('phTomorrowBtn'); if(b2) b2.onclick=()=>v17OpenBulkPickup(t1, v17PrefillFor(t1));
+}
+/* ---------- التهيئة ---------- */
+function v17Init(){
+  v17RenderModeBar();
+  const qaDate=document.getElementById('qa_date'); if(qaDate && !qaDate.value) qaDate.value=todayStr();
+  const qaAdd=document.getElementById('qa_add'); if(qaAdd) qaAdd.onclick=v17QuickAdd;
+  const bulkBtn=document.getElementById('bulkPickupBtn');
+  if(bulkBtn) bulkBtn.onclick=()=>v17OpenBulkPickup(todayStr(), v17PrefillFor(todayStr()));
+  const bpDate=document.getElementById('bp_date'); if(bpDate) bpDate.value=todayStr();
+  const bpClose=document.getElementById('bp_close'); if(bpClose) bpClose.onclick=()=>{ document.getElementById('bpModalBg').style.display='none'; };
+  const bpPrefill=document.getElementById('bp_prefill');
+  if(bpPrefill) bpPrefill.onclick=()=>{ const d=document.getElementById('bp_date').value||todayStr(); document.getElementById('bp_text').value=v17PrefillFor(d); v17RenderBulkPreview('preview'); };
+  const bpPrev=document.getElementById('bp_preview'); if(bpPrev) bpPrev.onclick=()=>v17RenderBulkPreview('preview');
+  const bpApply=document.getElementById('bp_apply'); if(bpApply) bpApply.onclick=v17ApplyBulkPickup;
+  const gmBtn=document.getElementById('gmailSyncBtn');
+  if(gmBtn) gmBtn.onclick=()=>{ document.getElementById('gm_result').innerHTML=''; document.getElementById('gmModalBg').style.display='flex'; };
+  const gmClose=document.getElementById('gm_close'); if(gmClose) gmClose.onclick=()=>{ document.getElementById('gmModalBg').style.display='none'; };
+  const gmRun=document.getElementById('gm_run'); if(gmRun) gmRun.onclick=v17GmailSync;
+  const batchBtn=document.getElementById('batchPasteBtn');
+  if(batchBtn) batchBtn.onclick=()=>{ document.getElementById('bp2_text').value=''; document.getElementById('bp2_result').innerHTML=''; document.getElementById('bp2ModalBg').style.display='flex'; };
+  const bp2Close=document.getElementById('bp2_close'); if(bp2Close) bp2Close.onclick=()=>{ document.getElementById('bp2ModalBg').style.display='none'; };
+  const bp2Run=document.getElementById('bp2_run'); if(bp2Run) bp2Run.onclick=v17BatchPaste;
+  const spCancel=document.getElementById('sp_cancel'); if(spCancel) spCancel.onclick=()=>{ document.getElementById('spModalBg').style.display='none'; };
+  const spSave=document.getElementById('sp_save'); if(spSave) spSave.onclick=v17SaveSinglePickup;
+  document.addEventListener('click', (ev)=>{
+    const dup=ev.target.closest ? ev.target.closest('[data-dup]') : null;
+    if(dup){ v17Duplicate(dup.getAttribute('data-dup')); return; }
+    const pk=ev.target.closest ? ev.target.closest('[data-pickup]') : null;
+    if(pk){ v17OpenSinglePickup(parseInt(pk.getAttribute('data-pickup'),10)); return; }
+    const lt=ev.target.closest ? ev.target.closest('[data-lt]') : null;
+    if(lt){ v17LedgerAcc=lt.getAttribute('data-lt'); v17RenderLedger(); return; }
+  });
+}
+const v17OrigRenderMonthlyView = renderMonthlyView;
+renderMonthlyView = function(){
+  v17OrigRenderMonthlyView.apply(this, arguments);
+  try{ v17RenderAccountsPanel(); v17RenderLedger(); }catch(e){ console.error('v17 monthly extras', e); }
+};
+const v17OrigRenderBookingsView = renderBookingsView;
+renderBookingsView = function(){
+  v17OrigRenderBookingsView.apply(this, arguments);
+  try{ v17PickupHint(); }catch(e){ console.error('v17 pickup hint', e); }
+};
+v17Init();
+
+/* ---------- لصق إيميلات حجوزات دفعة واحدة (بدون ملف) ---------- */
+function v17SplitEmailBlocks(text){
+  const t=(text||'').trim();
+  if(!t) return [];
+  let blocks=t.split(/^\s*={5,}\s*$/m).map(b=>b.trim()).filter(Boolean);
+  if(blocks.length>1) return blocks;
+  const byHi=t.split(/(?:^|\n)(?=Hi\s+Supply\s+Partner)/i).map(b=>b.trim()).filter(Boolean);
+  if(byHi.length>1) return byHi;
+  return [t];
+}
+async function v17BatchPaste(){
+  const box=document.getElementById('bp2_text');
+  const out=document.getElementById('bp2_result');
+  const blocks=v17SplitEmailBlocks(box.value);
+  if(!blocks.length){ out.textContent='الصق نص الإيميلات الأول.'; return; }
+  let added=0, updated=0, failed=0;
+  const lines=[];
+  blocks.forEach((b,i)=>{
+    const r=applyBookingEmailText(b);
+    const label=r.reference || ('بلوك '+(i+1));
+    if(r.success){ if(r.isNew) added++; else updated++; } else failed++;
+    lines.push((r.success?'✅ ':'❌ ')+label+' — '+String(r.message||'').split('\n')[0]);
+  });
+  await saveData();
+  render();
+  out.innerHTML='<b>اتعالج '+blocks.length+' إيميل: جديد '+added+' · اتحدّث '+updated+' · فشل '+failed+'</b><br>'+lines.map(l=>escapeHtml(l)).join('<br>');
+}
+
+/* ---------- سحب حجوزات Gmail مباشرة (من غير ملفات) ---------- */
+const V17_GM_SYNCED_KEY='horse-ops-gmail-synced';
+const V17_GM_LAST_KEY='horse-ops-gmail-last-sync';
+function v17GmailSyncedIds(){ try{ const a=JSON.parse(localStorage.getItem(V17_GM_SYNCED_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function v17MarkGmailSynced(id){
+  const a=v17GmailSyncedIds();
+  if(a.indexOf(id)===-1) a.push(id);
+  try{ localStorage.setItem(V17_GM_SYNCED_KEY, JSON.stringify(a.slice(-600))); }catch(e){}
+}
+async function v17EnsureGmailToken(){
+  if(isGmailConnected()) return true;
+  const cid=(localStorage.getItem(GOOGLE_CLIENT_ID_KEY)||'').trim();
+  if(!cid) return false;
+  if(!initGmailAuth()) return false;
+  try{ gmailTokenClient.requestAccessToken(); }catch(e){ return false; }
+  for(let i=0;i<120;i++){
+    await new Promise(r=>setTimeout(r,500));
+    if(isGmailConnected()) return true;
+  }
+  return false;
+}
+function v17GmailQuery(days){
+  return 'newer_than:'+days+'d (from:getyourguide.com OR from:viator.com OR from:bokun.io OR subject:"booking received" OR subject:"Booking detail change" OR subject:"booking changes" OR subject:"New booking")';
+}
+async function v17GmailSync(){
+  const out=document.getElementById('gm_result');
+  const days=parseInt(document.getElementById('gm_days').value,10)||1;
+  out.innerHTML='بنجهز جلسة جوجل...';
+  if(!(await v17EnsureGmailToken())){
+    out.innerHTML='محتاج تسجيل دخول جوجل الأول: اقفل النافذة دي، دوس "🔗 ربط Gmail" وحط الـ Client ID وسجّل الدخول مرة واحدة، وبعدها ارجع هنا.';
+    return;
+  }
+  out.innerHTML='بندور على إيميلات الحجوزات...';
+  let ids=[];
+  try{
+    const res=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=80&q='+encodeURIComponent(v17GmailQuery(days)), {headers:{Authorization:'Bearer '+gmailAccessToken}});
+    if(!res.ok) throw new Error('Gmail رجّع '+res.status);
+    const data=await res.json();
+    ids=(data.messages||[]).map(m=>m.id);
+  }catch(e){ out.innerHTML='فشل الاتصال بـ Gmail: '+escapeHtml(e.message); return; }
+  const done=v17GmailSyncedIds();
+  const fresh=ids.filter(id=>done.indexOf(id)===-1);
+  if(!fresh.length){
+    out.innerHTML='مفيش إيميلات حجوزات جديدة في المدة دي ('+ids.length+' إيميل اتقروا قبل كده).';
+    return;
+  }
+  const lines=[]; let added=0, updated=0, same=0, failed=0, scanned=0;
+  for(const id of fresh){
+    scanned++;
+    out.innerHTML='بقرا '+scanned+' من '+fresh.length+'...';
+    try{
+      const r=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/'+id+'?format=full',{headers:{Authorization:'Bearer '+gmailAccessToken}});
+      if(!r.ok){ failed++; lines.push('❌ '+id+' — فشل القراءة'); v17MarkGmailSynced(id); continue; }
+      const msg=await r.json();
+      const txt=extractPlainTextFromGmailMessage(msg);
+      if(!txt || (txt.indexOf('Reference number')===-1 && txt.indexOf('Lead Traveler:')===-1)){
+        v17MarkGmailSynced(id);
+        continue;
+      }
+      const res=applyBookingEmailText(txt);
+      v17MarkGmailSynced(id);
+      if(res.success){
+        if(res.isNew) added++;
+        else if(/موجود عندك بالفعل ومفيش/.test(String(res.message||''))) same++;
+        else updated++;
+      } else failed++;
+      lines.push((res.success?'✅ ':'❌ ')+(res.reference||id)+' — '+String(res.message||'').split('\n')[0]);
+    }catch(e){ failed++; lines.push('❌ '+id+' — '+e.message); }
+  }
+  await saveData();
+  render();
+  try{ localStorage.setItem(V17_GM_LAST_KEY, new Date().toISOString()); }catch(e){}
+  out.innerHTML='<b>اتقرا '+scanned+' إيميل: جديد '+added+' · اتحدّث '+updated+' · موجود زي ما هو '+same+' · فشل '+failed+'</b>'
+    + '<br><span style="color:var(--ink-soft);">آخر سحب: '+new Date().toLocaleString('en-GB')+'</span>'
+    + (lines.length? '<br>'+lines.map(l=>escapeHtml(l)).join('<br>') : '');
+}
+
 document.getElementById('langToggleBtn').addEventListener('click', ()=>{
   lang = (lang==='ar') ? 'en' : 'ar';
   localStorage.setItem('horse-ops-lang', lang);
@@ -5203,3 +5905,4 @@ loadData().then(()=>{
 </script>
 </body>
 </html>
+
