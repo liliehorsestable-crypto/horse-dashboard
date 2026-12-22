@@ -1,4 +1,4 @@
-<!-- DASHBOARD_BUILD: 17 -->
+<!-- DASHBOARD_BUILD: 18 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -239,6 +239,9 @@ button:hover{opacity:0.9;}
 .bp-bad{background:var(--danger-100);color:var(--danger);}
 #v17Toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:600;z-index:10000;box-shadow:0 4px 18px rgba(0,0,0,.28);max-width:90vw;text-align:center;}
 #versionBadge{background:var(--clay-100)!important;color:var(--clay)!important;border-color:var(--clay)!important;}
+/* v18: زر إخفاء الشرح */
+body.hideExpl .notice:not([data-keep]),body.hideExpl .acc-note{display:none!important}
+#explToggleBtn{min-width:126px;}
 
 /* v17: أزرار اتشالت من الشاشة لأن الإضافة السريعة / لصق الإيميلات بتعمل نفس الشغل */
 #addExpenseBtn,#addCollectionBtn,#addDeductionBtn,#pasteEmailBtn{display:none!important;}
@@ -464,7 +467,8 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
         <label>عدد الخيول المتاحة يوميًا</label>
         <input type="number" id="capacityInput" min="1" value="8">
       </div>
-      <span id="versionBadge">v17</span>
+      <button class="secondary" id="explToggleBtn" title="إخفاء الشرح">🙈 إخفاء الشرح</button>
+      <span id="versionBadge">v18</span>
     </div>
   </div>
 
@@ -523,7 +527,7 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
       <button class="secondary" id="uploadGygInvoiceBtn">📄 رفع فاتورة GetYourGuide للمراجعة</button>
       <input type="file" id="gygInvoiceInput" accept=".xlsx,.xls">
     </div>
-    <div class="notice" id="invoiceReconcileResult" style="display:none;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;"></div>
+    <div class="notice" data-keep="1" id="invoiceReconcileResult" style="display:none;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;"></div>
     <div class="month-select-row" id="rateRow">
       <label style="font-size:13px;color:var(--ink-soft);">أسعار الصرف مقابل عملة المصاريف (مثلاً 1 يورو = كام جنيه):</label>
       <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);">يورو (EUR)
@@ -552,7 +556,11 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
     <div class="ledger-tabs" id="ledgerTabs"></div>
     <div id="ledgerBody"></div>
 
-    <div class="section-title" style="margin-top:20px;">إضافة سريعة (من غير نوافذ)</div>
+    <div class="section-title" style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <span>إضافة سريعة (من غير نوافذ)</span>
+      <button class="secondary" id="quickAddToggleBtn" style="font-size:12px;padding:6px 12px;">➕ إظهار الإضافة السريعة</button>
+    </div>
+    <div id="quickAddWrap" style="display:none;">
     <p class="notice">سطر واحد بيضيف أي نوع حركة: مصروف نقل أو تشغيل، تحصيل ترانسفير، تحصيل ذاتي، أو خصم (سواق / تشغيل خيل / موظف). نفس البنود اللي بتتضاف من النوافذ بالظبط، وبتدخل في نفس الحسابات.</p>
     <div class="qa-row">
       <label>التاريخ<input type="date" id="qa_date"></label>
@@ -575,6 +583,7 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
       <label>العملة<select id="qa_currency"><option value="EGP">EGP</option><option value="EUR">EUR</option><option value="USD">USD</option><option value="GBP">GBP</option></select></label>
       <button id="qa_add">➕ إضافة</button>
       <span id="qa_status" style="font-size:12px;color:var(--success);font-weight:700;"></span>
+    </div>
     </div>
 
     <div class="section-title">مصاريف الشهر</div>
@@ -906,7 +915,7 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
 <div class="modal-bg" id="editDateModalBg">
   <div class="modal">
     <h3>تعديل الحجز</h3>
-    <p class="notice" id="e_product_label"></p>
+    <p class="notice" data-keep="1" id="e_product_label"></p>
     <div class="form-row">
       <label id="ed_product_select_wrap">اسم الرحلة (اختاري من القايمة)
         <select id="ed_product_pick"></select>
@@ -1042,7 +1051,7 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
         <textarea id="emailPasteBox" rows="10" style="width:100%;font-family:inherit;font-size:13px;padding:10px;border-radius:8px;border:1px solid var(--line);"></textarea>
       </label>
     </div>
-    <div id="emailParseResult" class="notice" style="display:none;"></div>
+    <div id="emailParseResult" class="notice" data-keep="1" style="display:none;"></div>
     <div class="modal-actions">
       <button class="secondary" id="cancelPasteEmailBtn">إلغاء</button>
       <button id="confirmPasteEmailBtn">استخراج وحفظ</button>
@@ -1059,7 +1068,7 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
         <input type="text" id="googleClientIdInput" placeholder="xxxxxxxxxx.apps.googleusercontent.com">
       </label>
     </div>
-    <p class="notice" id="gmailConnectStatus">مش متصلة بـ Gmail لسه.</p>
+    <p class="notice" data-keep="1" id="gmailConnectStatus">مش متصلة بـ Gmail لسه.</p>
     <p class="notice" style="font-size:12px;">⚠️ التسجيل بيدّي الداشبورد صلاحية قراءة إيميلاتك (للبحث عن إيميلات GetYourGuide بس)، والتوكن بيتخزن في المتصفح بتاعك بس لحد ما الجلسة تنتهي (حوالي ساعة)، مش بيتبعت لأي حد تاني.</p>
     <div class="modal-actions">
       <button class="secondary" id="cancelGmailModalBtn">إقفال</button>
@@ -1142,7 +1151,7 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
 <div class="modal-bg" id="spModalBg">
   <div class="modal" style="max-width:440px;">
     <h3>وقت البيك أب</h3>
-    <p class="notice" id="sp_info"></p>
+    <p class="notice" data-keep="1" id="sp_info"></p>
     <div class="form-row">
       <label>الوقت (٢٤ ساعة)<input type="text" id="sp_time" placeholder="14:30"></label>
     </div>
@@ -1167,7 +1176,7 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
 <div class="modal-bg" id="gmModalBg">
   <div class="modal" style="max-width:760px;">
     <h3>🔄 سحب حجوزات Gmail</h3>
-    <p class="notice">بيدور على إيميلات الحجوزات الجديدة وتعديلات الحجوزات في Gmail، ويستوردها لوحده: الجديد بيتضاف، والموجود بيتحدّث (الفندق/التليفون/تغيير المعاد) من غير تكرار. كل إيميل بيتقرا مرة واحدة بس، فلو دُست تاني مش هيعيد نفس الشغل.</p>
+    <p class="notice">بيدور على إيميلات الحجوزات الجديدة وتعديلات الحجوزات في Gmail، ويستوردها لوحده: الجديد بيتضاف، والموجود بيتحدّث (الفندق/التليفون/تغيير المعاد) من غير تكرار. كل إيميل بيتقرا مرة واحدة بس، فلو دُست تاني مش هيعيد نفس الشغل. وإيميل الإلغاء مش بيتحول لحجز: لو الحجز موجود عندك بيتعلّم "كنسيل" أوتوماتيك، ولو مش موجود مش بيتضاف خالص.</p>
     <div class="form-row">
       <label>هيدور على إيميلات آخر
         <select id="gm_days">
@@ -1176,7 +1185,14 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
           <option value="7">أسبوع</option>
         </select>
       </label>
+      <label>أو من تاريخ (تاريخ الإيميل)
+        <input type="date" id="gm_from">
+      </label>
+      <label>لحد تاريخ (شامل اليوم ده)
+        <input type="date" id="gm_to">
+      </label>
     </div>
+    <p class="notice" style="font-size:12px;">لو حددت تاريخ، البحث هيبقى في الفترة دي بس (بتاريخ الإيميل نفسه)، وأي إيميل جوه الفترة هيتقرا تاني حتى لو اتقرا قبل كده. سيب الخانتين فاضيين لو عايز تسحب آخر يوم/٣ أيام/أسبوع زي الأول.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
       <button id="gm_run">🔄 اسحب دلوقتي</button>
       <button class="secondary" id="gm_close">إغلاق</button>
@@ -3331,9 +3347,16 @@ function mergeBookings(newOnes){
   const existingMap = new Map(bookings.map(b=>[dedupeKey(b), b]));
   let added = 0;
   let updated = 0;
+  let cancelled = 0;
   newOnes.forEach(nb=>{
     const k = dedupeKey(nb);
     const existing = existingMap.get(k);
+    // v18: الحجز الملغي مابيتضافش خالص. لو موجود عندك بالفعل بيتعلّم كنسيل ويخرج من الشغل والأرقام.
+    if(nb && nb.status==='cancelled'){
+      cancelled++;
+      if(existing && existing.status!=='cancelled'){ existing.status='cancelled'; }
+      return;
+    }
     if(!existing){
       bookings.push(nb);
       existingMap.set(k, nb);
@@ -3350,7 +3373,7 @@ function mergeBookings(newOnes){
       if(touched) updated++;
     }
   });
-  return {added, updated};
+  return {added, updated, cancelled};
 }
 
 function excelSerialToDate(serial){
@@ -3536,6 +3559,8 @@ function parseSheet(json){
   const colLastName = findContains(headers,["last name","surname"]);
   const colNationality = findContains(headers,["nationality","country"]);
   const colEmail = findContains(headers,["email","e-mail"]);
+  // v18: عمود الحالة في شيت جيت يور جايد (لو موجود) عشان الحجز الملغي مايتضافش
+  const colStatus = findContains(headers,["status","حالة"]);
 
   const phoneIdx = headers.findIndex(h=>h.toLowerCase().includes('phone'));
   const addonsIdx = headers.findIndex(h=>h.toLowerCase().includes('add-on') || h.toLowerCase().includes('addon'));
@@ -3627,7 +3652,8 @@ function parseSheet(json){
       email,
       nationality,
       pickupTime: '',
-      hotelName: ''
+      hotelName: '',
+      status: (colStatus && /cancell?ed|cancel|\u0645\u0644\u063a|\u0643\u0646\u0633\u0644/i.test(String(row[colStatus]||''))) ? 'cancelled' : null
     };
   }).filter(b=>b.product.trim());
 }
@@ -4069,9 +4095,38 @@ function parseViatorBooking(text){
 // بتاخد نص بلوك إيميل واحد (حجز جديد أو تغيير معاد)، بتحلله بـ parseFullBookingEmail، وبتضيفه/تحدّثه في bookings[]
 // من غير ما تعمل saveData() أو render() - ده مسؤولية اللي بينادي عليها، عشان تتنادى كذا مرة ورا بعض (رفع ملف فيه أكتر من حجز)
 // وبعدين نحفظ ونرندر مرة واحدة بس في الآخر. المفروض هي نفس المنطق اللي كان جوه confirmPasteEmailBtn بالظبط، متقسّمة برة عشان تتكرر.
+// v18: إيميل الإلغاء مش حجز جديد. بنعرفه من صيغ جيت يور جايد/فياتور المعروفة، مش من كلمة "cancellation" لأنها بتجي برضه في سياسة الإلغاء داخل إيميل الحجز العادي.
+function v18IsCancellationText(text){
+  const s=String(text||'');
+  if(!s) return false;
+  if(/remove this customer from your list/i.test(s)) return true;
+  if(/\b(?:has been|have been|was|were|is)\s+cancell?ed\b/i.test(s)) return true;
+  if(/\bbooking\s+(?:has been\s+)?cancell?ed\b/i.test(s)) return true;
+  if(/\u062a\u0645\s+\u0625\u0644\u063a\u0627\u0621\s+\u0627\u0644\u062d\u062c\u0632|\u0627\u0644\u062dجز\s+\u0645\u0644\u063a\u064a/i.test(s)) return true;
+  return false;
+}
+function v18CancelledRef(text){
+  const s=String(text||'');
+  let m=s.match(/Reference\s*(?:number|no\.?)\s*:?\s*([A-Za-z0-9\-]{5,25})/i);
+  if(!m) m=s.match(/Booking\s+reference\s*:?\s*([A-Za-z0-9\-]{5,25})/i);
+  if(!m) m=s.match(/\b(GYG[A-Z0-9]{6,})\b/i);
+  if(!m) m=s.match(/\b(BR-?\d{6,})\b/i);
+  return m ? String(m[1]||m[0]).toUpperCase() : null;
+}
+
 function applyBookingEmailText(text){
   if(!text || !text.trim()){
     return {success:false, reference:null, message: t('الصق نص الإيميل الأول.')};
+  }
+  // v18: إيميل إلغاء → مش بيتضاف كحجز أبدًا. لو الحجز موجود عندك بيتعلّم "كنسيل" ويخرج من الشغل والأرقام.
+  if(v18IsCancellationText(text)){
+    const cref=v18CancelledRef(text);
+    const cexist=cref ? bookings.find(b=> b.reference && String(b.reference).toUpperCase()===cref) : null;
+    if(cexist){
+      cexist.status='cancelled';
+      return {success:true, reference:cref, isNew:false, isCancelled:true, message:`🚫 ${cref} — إيميل إلغاء: الحجز اتعلّم "كنسيل" ومش هيتحسب في أي إيراد أو تشغيل ولا هيظهر في شغل اليوم.`};
+    }
+    return {success:true, reference:cref, isNew:false, isCancelled:true, message:`🚫 ${cref||'(من غير رقم)'} — إيميل إلغاء: الحجز مش هيتضاف للداشبورد خالص.`};
   }
   const parsed = /Lead Traveler:/i.test(text) ? parseViatorBooking(text) : parseFullBookingEmail(text);
   if(!parsed.reference){
@@ -4180,21 +4235,23 @@ document.getElementById('bookingsTextFileInput').addEventListener('change', (e)=
       e.target.value = '';
       return;
     }
-    let newCount = 0, updatedCount = 0, errorCount = 0;
+    let newCount = 0, updatedCount = 0, errorCount = 0, cancelCount = 0;
     const lines = [];
     blocks.forEach((block, i)=>{
       const result = applyBookingEmailText(block);
       const label = result.reference || `بلوك رقم ${i+1}`;
-      if(result.success){
+      if(result.isCancelled){
+        cancelCount++;
+      } else if(result.success){
         if(result.isNew) newCount++; else updatedCount++;
       } else {
         errorCount++;
       }
-      lines.push(`${result.success ? '✅' : '❌'} ${label}`);
+      lines.push(`${result.isCancelled ? '🚫' : (result.success ? '✅' : '❌')} ${label}`);
     });
     await saveData();
     render();
-    alert(`اتعالج ${blocks.length} حجز من الملف:\nجديد: ${newCount} | اتحدّث: ${updatedCount} | فشل: ${errorCount}\n\n${lines.join('\n')}`);
+    alert(`اتعالج ${blocks.length} حجز من الملف:\nجديد: ${newCount} | اتحدّث: ${updatedCount} | إلغاءات اتستبعدت: ${cancelCount} | فشل: ${errorCount}\n\n${lines.join('\n')}`);
     e.target.value = '';
   };
   reader.readAsText(file, 'UTF-8');
@@ -4282,7 +4339,7 @@ function showPreview(){
   pendingPreview.forEach((b,i)=>{
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>${escapeHtml(b.product)}</td>
+      <td>${b.status==='cancelled' ? '<span class="exp-cat" style="background:var(--danger-100);color:var(--danger);">ملغي — مش هيتضاف</span> ' : ''}${escapeHtml(b.product)}</td>
       <td>${escapeHtml(b.option)||'—'}</td>
       <td class="mono">${b.date}</td>
       <td class="mono">${b.time||'—'}</td>
@@ -4310,14 +4367,15 @@ document.getElementById('cancelImportBtn').addEventListener('click', ()=>{
   pendingPreview = [];
 });
 document.getElementById('confirmImportBtn').addEventListener('click', async ()=>{
-  const {added, updated} = mergeBookings(pendingPreview);
-  const importedBookings = pendingPreview.slice();
+  const {added, updated, cancelled} = mergeBookings(pendingPreview);
+  const importedBookings = pendingPreview.filter(b=> b && b.status!=='cancelled');
   document.getElementById('importModalBg').classList.remove('show');
   pendingPreview = [];
   await saveData();
   render();
   let msg = 'تم استيراد '+added+' حجز جديد.';
   if(updated>0) msg += ' وتم تحديث بيانات الأوبشن لـ '+updated+' حجز كان موجود قبل كده.';
+  if(cancelled>0) msg += ' واستبعدنا '+cancelled+' حجز ملغي (مش بيتضاف ولا بيتحسب في الشغل).';
   if(isGmailConnected()){
     const filled = await autoFillHotelsFromGmail(importedBookings);
     if(filled>0){
@@ -5596,7 +5654,7 @@ function v17RenderModeBar(){
       + '<button id="v17BackToTestBtn">↩ ارجع لوضع التجربة</button>'
       + '<button id="v17HealthBtn">🔍 فحص سلامة البيانات</button>';
   } else {
-    host.innerHTML = '<span class="v17-chip">🧪 نسخة تجريبية v17</span>'
+    host.innerHTML = '<span class="v17-chip">🧪 نسخة تجريبية v18</span>'
       + '<span>البيانات بتتحفظ في مساحة منفصلة — الداشبورد الأصلي وبياناته مش هيتلمسوا.</span>'
       + '<button id="v17CopyBtn">📥 انسخ بياناتي الحالية للتجربة</button>'
       + '<button id="v17LiveBtn">⚠️ شغّل على بياناتي الحقيقية</button>'
@@ -6036,17 +6094,18 @@ async function v17BatchPaste(){
   const out=document.getElementById('bp2_result');
   const blocks=v17SplitEmailBlocks(box.value);
   if(!blocks.length){ out.textContent='الصق نص الإيميلات الأول.'; return; }
-  let added=0, updated=0, failed=0;
+  let added=0, updated=0, failed=0, cancelled=0;
   const lines=[];
   blocks.forEach((b,i)=>{
     const r=applyBookingEmailText(b);
     const label=r.reference || ('بلوك '+(i+1));
-    if(r.success){ if(r.isNew) added++; else updated++; } else failed++;
-    lines.push((r.success?'✅ ':'❌ ')+label+' — '+String(r.message||'').split('\n')[0]);
+    if(r.isCancelled){ cancelled++; }
+    else if(r.success){ if(r.isNew) added++; else updated++; } else failed++;
+    lines.push((r.isCancelled?'🚫 ':(r.success?'✅ ':'❌ '))+label+' — '+String(r.message||'').split('\n')[0]);
   });
   await saveData();
   render();
-  out.innerHTML='<b>اتعالج '+blocks.length+' إيميل: جديد '+added+' · اتحدّث '+updated+' · فشل '+failed+'</b><br>'+lines.map(l=>escapeHtml(l)).join('<br>');
+  out.innerHTML='<b>اتعالج '+blocks.length+' إيميل: جديد '+added+' · اتحدّث '+updated+' · إلغاءات اتستبعدت '+cancelled+' · فشل '+failed+'</b><br>'+lines.map(l=>escapeHtml(l)).join('<br>');
 }
 
 /* ---------- سحب حجوزات Gmail مباشرة (من غير ملفات) ---------- */
@@ -6070,12 +6129,33 @@ async function v17EnsureGmailToken(){
   }
   return false;
 }
-function v17GmailQuery(days){
-  return 'newer_than:'+days+'d (from:getyourguide.com OR from:viator.com OR from:bokun.io OR subject:"booking received" OR subject:"Booking detail change" OR subject:"booking changes" OR subject:"New booking")';
+function v18GmailEpoch(dateStr, addDays){
+  const m=String(dateStr||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m) return null;
+  const d=new Date(parseInt(m[1],10), parseInt(m[2],10)-1, parseInt(m[3],10)+(addDays||0), 0,0,0,0);
+  if(isNaN(d.getTime())) return null;
+  return Math.floor(d.getTime()/1000);
+}
+function v17GmailQuery(days, fromDate, toDate){
+  const base='(from:getyourguide.com OR from:viator.com OR from:bokun.io OR subject:"booking received" OR subject:"Booking detail change" OR subject:"booking changes" OR subject:"New booking")';
+  const fromTs=v18GmailEpoch(fromDate,0), toTs=v18GmailEpoch(toDate,1);
+  if(fromTs!==null || toTs!==null){
+    return (fromTs!==null?('after:'+fromTs+' '):'')+(toTs!==null?('before:'+toTs+' '):'')+base;
+  }
+  return 'newer_than:'+days+'d '+base;
 }
 async function v17GmailSync(){
   const out=document.getElementById('gm_result');
   const days=parseInt(document.getElementById('gm_days').value,10)||1;
+  const fromEl=document.getElementById('gm_from'), toEl=document.getElementById('gm_to');
+  const fromDate=fromEl?String(fromEl.value||'').trim():'';
+  const toDate=toEl?String(toEl.value||'').trim():'';
+  const rangeMode=!!(fromDate||toDate);
+  if(rangeMode && fromDate && toDate && fromDate>toDate){
+    out.innerHTML='تاريخ البداية بعد تاريخ النهاية — ظبط الفترة الأول.';
+    return;
+  }
+  const rangeLabel=rangeMode ? ('الفترة المطلوبة: '+(fromDate||'من الأول')+' ← '+(toDate||'لآخر يوم')) : '';
   out.innerHTML='بنجهز جلسة جوجل...';
   if(!(await v17EnsureGmailToken())){
     out.innerHTML='محتاج تسجيل دخول جوجل الأول: اقفل النافذة دي، دوس "🔗 ربط Gmail" وحط الـ Client ID وسجّل الدخول مرة واحدة، وبعدها ارجع هنا.';
@@ -6084,18 +6164,21 @@ async function v17GmailSync(){
   out.innerHTML='بندور على إيميلات الحجوزات...';
   let ids=[];
   try{
-    const res=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=80&q='+encodeURIComponent(v17GmailQuery(days)), {headers:{Authorization:'Bearer '+gmailAccessToken}});
+    const res=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults='+(rangeMode?200:80)+'&q='+encodeURIComponent(v17GmailQuery(days, fromDate, toDate)), {headers:{Authorization:'Bearer '+gmailAccessToken}});
     if(!res.ok) throw new Error('Gmail رجّع '+res.status);
     const data=await res.json();
     ids=(data.messages||[]).map(m=>m.id);
   }catch(e){ out.innerHTML='فشل الاتصال بـ Gmail: '+escapeHtml(e.message); return; }
   const done=v17GmailSyncedIds();
-  const fresh=ids.filter(id=>done.indexOf(id)===-1);
+  // v18: لو المدى محدد بتاريخ، بنقرا كل الإيميلات جوّه (حتى اللي اتقرت قبل كده) لأن غرض السحب بتاريخ إنه يراجع الفترة دي بالكامل.
+  const fresh=rangeMode ? ids : ids.filter(id=>done.indexOf(id)===-1);
   if(!fresh.length){
-    out.innerHTML='مفيش إيميلات حجوزات جديدة في المدة دي ('+ids.length+' إيميل اتقروا قبل كده).';
+    out.innerHTML = rangeMode
+      ? ('مفيش إيميلات حجوزات في الفترة دي ('+rangeLabel+').')
+      : ('مفيش إيميلات حجوزات جديدة في المدة دي ('+ids.length+' إيميل اتقروا قبل كده).');
     return;
   }
-  const lines=[]; let added=0, updated=0, same=0, failed=0, scanned=0;
+  const lines=[]; let added=0, updated=0, same=0, failed=0, scanned=0, cancelledCount=0;
   for(const id of fresh){
     scanned++;
     out.innerHTML='بقرا '+scanned+' من '+fresh.length+'...';
@@ -6104,13 +6187,15 @@ async function v17GmailSync(){
       if(!r.ok){ failed++; lines.push('❌ '+id+' — فشل القراءة'); v17MarkGmailSynced(id); continue; }
       const msg=await r.json();
       const txt=extractPlainTextFromGmailMessage(msg);
-      if(!txt || (txt.indexOf('Reference number')===-1 && txt.indexOf('Lead Traveler:')===-1)){
+      // v18: بقينا بنقرا إيميلات الإلغاء كمان (فيها "Reference Number" بحرف كبير، وبتقول "was cancelled") عشان نعلّم الحجز كنسيل بدل ما نسيبه شغال.
+      if(!txt || (!/reference\s*(?:number|no\.?)/i.test(txt) && txt.indexOf('Lead Traveler:')===-1)){
         v17MarkGmailSynced(id);
         continue;
       }
       const res=applyBookingEmailText(txt);
       v17MarkGmailSynced(id);
-      if(res.success){
+      if(res.isCancelled) cancelledCount++;
+      else if(res.success){
         if(res.isNew) added++;
         else if(/موجود عندك بالفعل ومفيش/.test(String(res.message||''))) same++;
         else updated++;
@@ -6121,7 +6206,8 @@ async function v17GmailSync(){
   await saveData();
   render();
   try{ localStorage.setItem(V17_GM_LAST_KEY, new Date().toISOString()); }catch(e){}
-  out.innerHTML='<b>اتقرا '+scanned+' إيميل: جديد '+added+' · اتحدّث '+updated+' · موجود زي ما هو '+same+' · فشل '+failed+'</b>'
+  out.innerHTML='<b>اتقرا '+scanned+' إيميل: جديد '+added+' · اتحدّث '+updated+' · موجود زي ما هو '+same+' · إلغاءات اتستبعدت '+cancelledCount+' · فشل '+failed+'</b>'
+    + (rangeLabel ? '<br><span style="color:var(--ink-soft);">'+escapeHtml(rangeLabel)+'</span>' : '')
     + '<br><span style="color:var(--ink-soft);">آخر سحب: '+new Date().toLocaleString('en-GB')+'</span>'
     + (lines.length? '<br>'+lines.map(l=>escapeHtml(l)).join('<br>') : '');
 }
@@ -6514,6 +6600,49 @@ loadData().then(()=>{
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) periodicChecks(); });
 });
 </script>
+
+<script>
+/* ===================== v18: زر إخفاء الشرح + الإضافة السريعة مخفية بالافتراض ===================== */
+(function(){
+  const HIDE_KEY='horse-ops-hide-explanations';
+  const QA_KEY='horse-ops-quickadd-open';
+  function readFlag(k){ try{ return localStorage.getItem(k)==='1'; }catch(e){ return false; } }
+  function writeFlag(k,v){ try{ localStorage.setItem(k, v?'1':'0'); }catch(e){} }
+
+  function applyExpl(){
+    const hide=readFlag(HIDE_KEY);
+    document.body.classList.toggle('hideExpl', hide);
+    const b=document.getElementById('explToggleBtn');
+    if(b){
+      b.textContent = hide ? '👁 إظهار الشرح' : '🙈 إخفاء الشرح';
+      b.title = hide ? 'إظهار الشرح' : 'إخفاء الشرح';
+      b.setAttribute('aria-pressed', hide ? 'true' : 'false');
+    }
+  }
+  function applyQA(){
+    const open=readFlag(QA_KEY);
+    const w=document.getElementById('quickAddWrap');
+    if(w) w.style.display = open ? 'block' : 'none';
+    const b=document.getElementById('quickAddToggleBtn');
+    if(b){
+      b.textContent = open ? '➖ إخفاء الإضافة السريعة' : '➕ إظهار الإضافة السريعة';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+  }
+  function bind(){
+    const e=document.getElementById('explToggleBtn');
+    if(e) e.addEventListener('click', function(){ writeFlag(HIDE_KEY, !readFlag(HIDE_KEY)); applyExpl(); });
+    const q=document.getElementById('quickAddToggleBtn');
+    if(q) q.addEventListener('click', function(){ writeFlag(QA_KEY, !readFlag(QA_KEY)); applyQA(); });
+    applyExpl(); applyQA();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+  window.v18ApplyExpl=applyExpl;
+  window.v18ApplyQA=applyQA;
+})();
+</script>
 </body>
 </html>
+
 
