@@ -1,4 +1,4 @@
-<!-- DASHBOARD_BUILD: 18 -->
+<!-- DASHBOARD_BUILD: 19 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -468,7 +468,7 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
         <input type="number" id="capacityInput" min="1" value="8">
       </div>
       <button class="secondary" id="explToggleBtn" title="إخفاء الشرح">🙈 إخفاء الشرح</button>
-      <span id="versionBadge">v18</span>
+      <span id="versionBadge">v19</span>
     </div>
   </div>
 
@@ -1176,23 +1176,32 @@ input,select,textarea{border-radius:9px;border:1px solid var(--line);font-family
 <div class="modal-bg" id="gmModalBg">
   <div class="modal" style="max-width:760px;">
     <h3>🔄 سحب حجوزات Gmail</h3>
-    <p class="notice">بيدور على إيميلات الحجوزات الجديدة وتعديلات الحجوزات في Gmail، ويستوردها لوحده: الجديد بيتضاف، والموجود بيتحدّث (الفندق/التليفون/تغيير المعاد) من غير تكرار. كل إيميل بيتقرا مرة واحدة بس، فلو دُست تاني مش هيعيد نفس الشغل. وإيميل الإلغاء مش بيتحول لحجز: لو الحجز موجود عندك بيتعلّم "كنسيل" أوتوماتيك، ولو مش موجود مش بيتضاف خالص.</p>
+    <p class="notice">بيدور على إيميلات الحجوزات الجديدة وتعديلات الحجوزات في Gmail، ويستوردها لوحده: الجديد بيتضاف، والموجود بيتحدّث (الفندق/التليفون/تغيير المعاد) من غير تكرار. وإيميل الإلغاء مش بيتحول لحجز: لو الحجز موجود عندك بيتعلّم "كنسيل" أوتوماتيك، ولو مش موجود مش بيتضاف خالص.</p>
     <div class="form-row">
-      <label>هيدور على إيميلات آخر
-        <select id="gm_days">
-          <option value="1">يوم</option>
-          <option value="3">٣ أيام</option>
-          <option value="7">أسبوع</option>
-        </select>
-      </label>
-      <label>أو من تاريخ (تاريخ الإيميل)
-        <input type="date" id="gm_from">
-      </label>
-      <label>لحد تاريخ (شامل اليوم ده)
-        <input type="date" id="gm_to">
+      <label style="flex:1 1 100%;">📅 يوم تنفيذ الرحلة (مش تاريخ الإيميل)
+        <input type="date" id="gm_trip_date">
       </label>
     </div>
-    <p class="notice" style="font-size:12px;">لو حددت تاريخ، البحث هيبقى في الفترة دي بس (بتاريخ الإيميل نفسه)، وأي إيميل جوه الفترة هيتقرا تاني حتى لو اتقرا قبل كده. سيب الخانتين فاضيين لو عايز تسحب آخر يوم/٣ أيام/أسبوع زي الأول.</p>
+    <p class="notice" style="font-size:12px;">حطي هنا تاريخ الرحلة اللي عايزة تجهزي شغلها (مثلاً بكرة)، وهيدور في كل إيميلات الحجوزات (أيًا كان تاريخ وصول الإيميل نفسه) ويسحبلك بس الحجوزات اللي رحلتها في اليوم ده بالظبط. سيبيه فاضي لو عايزة تستخدمي البحث القديم بتاريخ الإيميل تحت.</p>
+    <details style="margin:4px 0 10px;">
+      <summary style="cursor:pointer;color:var(--ink-soft);font-size:12.5px;">بحث قديم بتاريخ الإيميل (اختياري)</summary>
+      <div class="form-row" style="margin-top:8px;">
+        <label>هيدور على إيميلات آخر
+          <select id="gm_days">
+            <option value="1">يوم</option>
+            <option value="3">٣ أيام</option>
+            <option value="7">أسبوع</option>
+          </select>
+        </label>
+        <label>أو من تاريخ (تاريخ الإيميل)
+          <input type="date" id="gm_from">
+        </label>
+        <label>لحد تاريخ (شامل اليوم ده)
+          <input type="date" id="gm_to">
+        </label>
+      </div>
+      <p class="notice" style="font-size:12px;">دي بتفلتر بتاريخ وصول الإيميل نفسه، مش بتاريخ الرحلة. لو حطيتي تاريخ تنفيذ الرحلة فوق، هيتجاهل الخانتين دول خالص.</p>
+    </details>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
       <button id="gm_run">🔄 اسحب دلوقتي</button>
       <button class="secondary" id="gm_close">إغلاق</button>
@@ -6136,26 +6145,33 @@ function v18GmailEpoch(dateStr, addDays){
   if(isNaN(d.getTime())) return null;
   return Math.floor(d.getTime()/1000);
 }
+const V19_GM_BASE='(from:getyourguide.com OR from:viator.com OR from:bokun.io OR subject:"booking received" OR subject:"Booking detail change" OR subject:"booking changes" OR subject:"New booking")';
 function v17GmailQuery(days, fromDate, toDate){
-  const base='(from:getyourguide.com OR from:viator.com OR from:bokun.io OR subject:"booking received" OR subject:"Booking detail change" OR subject:"booking changes" OR subject:"New booking")';
+  const base=V19_GM_BASE;
   const fromTs=v18GmailEpoch(fromDate,0), toTs=v18GmailEpoch(toDate,1);
   if(fromTs!==null || toTs!==null){
     return (fromTs!==null?('after:'+fromTs+' '):'')+(toTs!==null?('before:'+toTs+' '):'')+base;
   }
   return 'newer_than:'+days+'d '+base;
 }
+// v19: البحث بتاريخ تنفيذ الرحلة محتاج يدور في كل الإيميلات من غير أي حد زمني لوصول الإيميل نفسه
+// (البوكينج ممكن يوصل قبل الرحلة بشهور)، فده بيرجّع الاستعلام الأساسي لوحده من غير newer_than ولا after/before.
+function v19GmailQueryAll(){ return V19_GM_BASE; }
 async function v17GmailSync(){
   const out=document.getElementById('gm_result');
+  const tripDateEl=document.getElementById('gm_trip_date');
+  const tripDate=tripDateEl?String(tripDateEl.value||'').trim():'';
+  const tripMode=!!tripDate;
   const days=parseInt(document.getElementById('gm_days').value,10)||1;
   const fromEl=document.getElementById('gm_from'), toEl=document.getElementById('gm_to');
   const fromDate=fromEl?String(fromEl.value||'').trim():'';
   const toDate=toEl?String(toEl.value||'').trim():'';
-  const rangeMode=!!(fromDate||toDate);
+  const rangeMode=!tripMode && !!(fromDate||toDate);
   if(rangeMode && fromDate && toDate && fromDate>toDate){
     out.innerHTML='تاريخ البداية بعد تاريخ النهاية — ظبط الفترة الأول.';
     return;
   }
-  const rangeLabel=rangeMode ? ('الفترة المطلوبة: '+(fromDate||'من الأول')+' ← '+(toDate||'لآخر يوم')) : '';
+  const rangeLabel=tripMode ? ('رحلات يوم: '+tripDate) : (rangeMode ? ('الفترة المطلوبة: '+(fromDate||'من الأول')+' ← '+(toDate||'لآخر يوم')) : '');
   out.innerHTML='بنجهز جلسة جوجل...';
   if(!(await v17EnsureGmailToken())){
     out.innerHTML='محتاج تسجيل دخول جوجل الأول: اقفل النافذة دي، دوس "🔗 ربط Gmail" وحط الـ Client ID وسجّل الدخول مرة واحدة، وبعدها ارجع هنا.';
@@ -6164,21 +6180,28 @@ async function v17GmailSync(){
   out.innerHTML='بندور على إيميلات الحجوزات...';
   let ids=[];
   try{
-    const res=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults='+(rangeMode?200:80)+'&q='+encodeURIComponent(v17GmailQuery(days, fromDate, toDate)), {headers:{Authorization:'Bearer '+gmailAccessToken}});
+    // v19: لما البحث بتاريخ تنفيذ الرحلة، بندور في كل إيميلات الحجوزات من غير ما نحدد تاريخ وصول الإيميل خالص
+    // (لأن إيميل الحجز ممكن يوصل قبل الرحلة بأسابيع)، وبنفلتر بعد كده بتاريخ الرحلة اللي جوه كل إيميل نفسه.
+    const q = tripMode ? v19GmailQueryAll() : v17GmailQuery(days, fromDate, toDate);
+    const maxR = tripMode ? 500 : (rangeMode?200:80);
+    const res=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults='+maxR+'&q='+encodeURIComponent(q), {headers:{Authorization:'Bearer '+gmailAccessToken}});
     if(!res.ok) throw new Error('Gmail رجّع '+res.status);
     const data=await res.json();
     ids=(data.messages||[]).map(m=>m.id);
   }catch(e){ out.innerHTML='فشل الاتصال بـ Gmail: '+escapeHtml(e.message); return; }
   const done=v17GmailSyncedIds();
   // v18: لو المدى محدد بتاريخ، بنقرا كل الإيميلات جوّه (حتى اللي اتقرت قبل كده) لأن غرض السحب بتاريخ إنه يراجع الفترة دي بالكامل.
-  const fresh=rangeMode ? ids : ids.filter(id=>done.indexOf(id)===-1);
+  // v19: نفس الكلام بالظبط للبحث بتاريخ تنفيذ الرحلة.
+  const fresh=(tripMode||rangeMode) ? ids : ids.filter(id=>done.indexOf(id)===-1);
   if(!fresh.length){
-    out.innerHTML = rangeMode
+    out.innerHTML = tripMode
+      ? ('مفيش إيميلات حجوزات خالص لقيتها (رحلات يوم '+tripDate+').')
+      : rangeMode
       ? ('مفيش إيميلات حجوزات في الفترة دي ('+rangeLabel+').')
       : ('مفيش إيميلات حجوزات جديدة في المدة دي ('+ids.length+' إيميل اتقروا قبل كده).');
     return;
   }
-  const lines=[]; let added=0, updated=0, same=0, failed=0, scanned=0, cancelledCount=0;
+  const lines=[]; let added=0, updated=0, same=0, failed=0, scanned=0, cancelledCount=0, skippedOtherDay=0;
   for(const id of fresh){
     scanned++;
     out.innerHTML='بقرا '+scanned+' من '+fresh.length+'...';
@@ -6191,6 +6214,15 @@ async function v17GmailSync(){
       if(!txt || (!/reference\s*(?:number|no\.?)/i.test(txt) && txt.indexOf('Lead Traveler:')===-1)){
         v17MarkGmailSynced(id);
         continue;
+      }
+      // v19: في وضع "تاريخ تنفيذ الرحلة"، بنتأكد الأول إن تاريخ الرحلة جوه الإيميل بيطابق اليوم المطلوب قبل ما نضيفه.
+      // لو مش مطابق، بنسيبه من غير ما نعلّمه "اتقرا" عشان لو بحثنا بتاريخ تاني بعدين يترصد تاني.
+      if(tripMode && !v18IsCancellationText(txt)){
+        const quickParsed = /Lead Traveler:/i.test(txt) ? parseViatorBooking(txt) : parseFullBookingEmail(txt);
+        if(quickParsed.date && quickParsed.date!==tripDate){
+          skippedOtherDay++;
+          continue;
+        }
       }
       const res=applyBookingEmailText(txt);
       v17MarkGmailSynced(id);
@@ -6206,7 +6238,7 @@ async function v17GmailSync(){
   await saveData();
   render();
   try{ localStorage.setItem(V17_GM_LAST_KEY, new Date().toISOString()); }catch(e){}
-  out.innerHTML='<b>اتقرا '+scanned+' إيميل: جديد '+added+' · اتحدّث '+updated+' · موجود زي ما هو '+same+' · إلغاءات اتستبعدت '+cancelledCount+' · فشل '+failed+'</b>'
+  out.innerHTML='<b>اتقرا '+scanned+' إيميل: جديد '+added+' · اتحدّث '+updated+' · موجود زي ما هو '+same+' · إلغاءات اتستبعدت '+cancelledCount+(tripMode?(' · رحلات يوم تاني '+skippedOtherDay):'')+' · فشل '+failed+'</b>'
     + (rangeLabel ? '<br><span style="color:var(--ink-soft);">'+escapeHtml(rangeLabel)+'</span>' : '')
     + '<br><span style="color:var(--ink-soft);">آخر سحب: '+new Date().toLocaleString('en-GB')+'</span>'
     + (lines.length? '<br>'+lines.map(l=>escapeHtml(l)).join('<br>') : '');
